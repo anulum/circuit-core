@@ -127,6 +127,10 @@ table's resources under those ids, so no reference is fetched. The hosted schema
   iteration, wall-time, compute and cost ceilings, the frozen inference budget whenever an operation uses a model,
   the hosted models a job may choose, the person's grant and, for any cost above zero, the owner's paid-run approval.
   A person-driven loop goes no further than proposals.
+- `circuit_core.system_architecture_and_budget_spec.v1`, the solver-free Stage-0 architecture and budget specification: the budgeted
+  architecture view, the chip budget with its reserve, the clock, power and reset domains, a budget for any block of
+  the view and the assume-guarantee obligation at each block boundary. Quantities are decimal strings in the SI unit
+  their member names state; a synchronous handshake states its latency in cycles and never crosses unclocked.
 
 Validate one record file against one hosted schema:
 
@@ -142,7 +146,7 @@ text reaches the caller, and no input makes validation raise.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact issues
 it yields: 16 admitted forms and 31 refusals for the envelope, 4 and 16 for the entity reference, 3 and 12 for the operation
-request, 6 and 19 for the admission record, 8 and 25 for the data-handling profile, 7 and 32 for the design view, 12 and 42 for the operation profile, 9 and 27 for the approval record, 8 and 27 for the design-loop autonomy envelope. The validator is
+request, 6 and 19 for the admission record, 8 and 25 for the data-handling profile, 7 and 32 for the design view, 12 and 42 for the operation profile, 9 and 27 for the approval record, 8 and 27 for the design-loop autonomy envelope, 9 and 30 for the architecture and budget specification. The validator is
 development tooling until a runtime package is designed for the CIRCUIT repositories; a consumer resolves a schema by
 pinned bytes, keeping a copy that names its digest and this repository's commit.
 

@@ -126,6 +126,12 @@ SCHEMA_TABLE: Final[Mapping[str, PinnedSchema]] = MappingProxyType(
             ("circuit_core.envelope.v1", "circuit_core.entity_reference.v1"),
             vendor=False,
         ),
+        "circuit_core.system_architecture_and_budget_spec.v1": PinnedSchema(
+            Path("schemas") / "circuit_core.system_architecture_and_budget_spec.v1.schema.json",
+            "b576b28d515d114ee29879c423b08d948a135fa32f8e7d78d874e3e4f4ebbf10",
+            ("circuit_core.envelope.v1", "circuit_core.entity_reference.v1"),
+            vendor=False,
+        ),
         EMT_SCHEMA_ID: PinnedSchema(
             Path("schemas") / "vendor" / "evidence_manifest_toolkit.manifest.v1.schema.json",
             "06028ae6f76b8be9ef313827ed384bb9412e75b04fb33365d572c7e784282f9d",

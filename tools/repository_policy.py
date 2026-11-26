@@ -158,6 +158,10 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "schemas/circuit_core.design_loop_autonomy_envelope.v1.schema.json.license",
         "tests/fixtures/circuit_core.design_loop_autonomy_envelope.v1.golden_cases.json",
         "tests/fixtures/circuit_core.design_loop_autonomy_envelope.v1.golden_cases.json.license",
+        "schemas/circuit_core.system_architecture_and_budget_spec.v1.schema.json",
+        "schemas/circuit_core.system_architecture_and_budget_spec.v1.schema.json.license",
+        "tests/fixtures/circuit_core.system_architecture_and_budget_spec.v1.golden_cases.json",
+        "tests/fixtures/circuit_core.system_architecture_and_budget_spec.v1.golden_cases.json.license",
         "tests/test_core_schemas.py",
         "tools/core_schemas.py",
     )

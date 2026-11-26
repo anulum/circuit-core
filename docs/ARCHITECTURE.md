@@ -42,11 +42,11 @@ Foundation qualification is in progress.
 
 ## Person approvals and post-pilot approval auditing
 
-- **Enrolled person-in-role identity.** A person approval counts only from an enrolled, key-pinned identity on an access-controlled hub requiring signed frames. All eleven physical, legal and rollback approval kinds default to automated delegation refused.
+- **Enrolled person-in-role identity.** A person approval counts only from an enrolled, key-pinned identity on an access-controlled hub requiring signed frames. Every physical, legal and rollback approval kind refuses automated delegation; only a design-loop step may be approved by an automated approver inside an autonomy envelope.
 - **Load controls and digest-only summaries.** Opt-in per-role rate limits refuse excess new requests cleanly; approvals faster than a minimum review time or above a batch-size threshold carry attention-only flags (retroactive burst flags on earlier runs are labelled `approximation` and never enter the uniform sample). Only the summary digest crosses the coordination bus; exact summary bytes remain in application custody.
 - **Two-stratum independent audit.** Starting after the first approved AI-driven pilot, an independent auditor evaluates two non-pooled strata per period with pre-declared seed and tolerance: (a) a uniform sample across approvals and rejections whose seed is revealed after period close, keeping every drawn item without redraw, and (b) every flagged item. Each audited item receives one of five closed outcomes — `supported`, `unsupported`, `insufficient_evidence`, `summary_missing` or `not_auditable`. The review trigger uses the Clopper-Pearson upper bound on stratum (a) counting all four non-supported outcomes, reported beside the approver-attributable bound (`unsupported` plus `insufficient_evidence`). Confidential enclave items are audited inside the enclave by an independent person, or by a local model whose agreement with a person auditor has been measured on a declared calibration set and reported (reported separately when that agreement is not established).
 
-## Planned record schemas
+## Record schemas
 
 - `circuit_core.envelope.v1`
 - `circuit_core.entity_reference.v1`
@@ -59,6 +59,6 @@ Foundation qualification is in progress.
 - `circuit_core.design_loop_autonomy_envelope.v1`
 - `circuit_core.system_architecture_and_budget_spec.v1`
 
-These are planned identifiers. None of them is registered or qualified here.
+All ten are hosted here as digest-pinned wire schemas with golden witnesses. That is structural qualification only, as the repository's validation statement says; no runtime, admission or approval verification is qualified.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

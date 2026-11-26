@@ -38,9 +38,10 @@ QUALIFIED_OWNED_SCHEMA_IDS = (
     "circuit_core.operation_profile.v1",
     "circuit_core.approval_record.v1",
     "circuit_core.design_loop_autonomy_envelope.v1",
+    "circuit_core.system_architecture_and_budget_spec.v1",
 )
 #: The record schemas this repository still plans to own and byte-host, in contract order.
-PLANNED_OWNED_SCHEMA_IDS = ("circuit_core.system_architecture_and_budget_spec.v1",)
+PLANNED_OWNED_SCHEMA_IDS: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

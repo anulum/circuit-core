@@ -24,9 +24,7 @@
       "const": "SC-NEUROMORPHIC-COMPUTING-SYSTEMS"
     },
     "planned_owned_schema_ids": {
-      "const": [
-        "circuit_core.system_architecture_and_budget_spec.v1"
-      ]
+      "const": []
     },
     "public_remote": {
       "const": "https://github.com/anulum/circuit-core"
@@ -41,7 +39,8 @@
         "circuit_core.design_view.v1",
         "circuit_core.operation_profile.v1",
         "circuit_core.approval_record.v1",
-        "circuit_core.design_loop_autonomy_envelope.v1"
+        "circuit_core.design_loop_autonomy_envelope.v1",
+        "circuit_core.system_architecture_and_budget_spec.v1"
       ]
     },
     "repository_name": {

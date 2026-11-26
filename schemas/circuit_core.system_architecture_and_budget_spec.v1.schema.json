@@ -1,0 +1,533 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gotm:schema:circuit_core.system_architecture_and_budget_spec.v1",
+  "title": "circuit_core.system_architecture_and_budget_spec.v1",
+  "description": "The solver-free Stage-0 architecture and budget specification of a design: the architecture view whose blocks it budgets, the chip-level budget with its reserve, the clock domains with their jitter budgets, the power domains with their state model and power-up sequence, the reset domains with their assertion and deassertion, a budget for any block of the view (area, static and dynamic power, latency in cycles of a clock domain or in seconds, throughput, clock and power domains, thermal flux and any memory self-test and repair overhead), and the assume-guarantee obligation at each block boundary (handshake, in-flight bound for a credit protocol, latency ceiling, crossing, and power and reset preconditions). Every quantity is a decimal string in the SI unit its member name states, with up to nine fractional digits; a synchronous handshake states its latency in cycles and never crosses unclocked; a reset domain names its clock unless both its assertion and deassertion are asynchronous. The referenced view is an architecture-level view of the same design; referenced block and domain ids exist and each budgeted block has exactly one budget; a budgeted parent covers the sum of its budgeted children and the chip budget covers its blocks and reserve, while leaves need not all be budgeted at Stage 0; the power sequence is acyclic and agrees with the positions, and power-down runs in reverse unless stated otherwise; a boundary out of a switchable power domain has isolation; an obligation's two blocks differ and share a boundary in the view; a crossing between two clock domains is synchronised, and an asynchronous reset deassertion crossing is a finding; the record holds no simulator, exploration or PDK result. These are domain rules the schema does not check; exploration, proofs and conformance checks run in other repositories.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope",
+    "design_ref",
+    "architecture_view_ref",
+    "chip_budget",
+    "clock_domains",
+    "power_domains",
+    "reset_domains",
+    "block_budgets",
+    "boundary_obligations"
+  ],
+  "properties": {
+    "envelope": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1"
+        },
+        {
+          "properties": {
+            "kind": {
+              "properties": {
+                "record_kind": {
+                  "const": "circuit_core.system_architecture_and_budget_spec"
+                },
+                "lineage": {
+                  "enum": [
+                    "original",
+                    "successor"
+                  ]
+                }
+              }
+            },
+            "schema_family_and_version": {
+              "properties": {
+                "schema_id": {
+                  "const": "circuit_core.system_architecture_and_budget_spec.v1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "design_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+    },
+    "architecture_view_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_core.design_view"
+            }
+          }
+        }
+      ]
+    },
+    "chip_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "area_mm2",
+        "static_power_mw",
+        "dynamic_power_mw",
+        "thermal_flux_w_per_cm2",
+        "reserve"
+      ],
+      "properties": {
+        "area_mm2": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+        },
+        "static_power_mw": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+        },
+        "dynamic_power_mw": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+        },
+        "thermal_flux_w_per_cm2": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+        },
+        "reserve": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "area_mm2",
+            "power_mw"
+          ],
+          "properties": {
+            "area_mm2": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+            },
+            "power_mw": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+            }
+          }
+        }
+      }
+    },
+    "clock_domains": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain_id",
+          "frequency_hz",
+          "jitter_budget_ps",
+          "source"
+        ],
+        "properties": {
+          "domain_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "frequency_hz": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$",
+            "not": {
+              "pattern": "^0(\\.0{1,9})?$"
+            }
+          },
+          "jitter_budget_ps": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          }
+        }
+      }
+    },
+    "power_domains": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain_id",
+          "rail_voltage_v",
+          "state_model",
+          "sequence_position",
+          "after_domain_ids"
+        ],
+        "properties": {
+          "domain_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "rail_voltage_v": {
+            "type": "string",
+            "pattern": "^-?(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          },
+          "state_model": {
+            "enum": [
+              "always_on",
+              "switchable"
+            ]
+          },
+          "sequence_position": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,3}$"
+          },
+          "after_domain_ids": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 256,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            }
+          }
+        }
+      }
+    },
+    "reset_domains": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain_id",
+          "assertion",
+          "deassertion"
+        ],
+        "properties": {
+          "domain_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "assertion": {
+            "enum": [
+              "synchronous",
+              "asynchronous"
+            ]
+          },
+          "deassertion": {
+            "enum": [
+              "synchronous",
+              "asynchronous"
+            ]
+          },
+          "clock_domain_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          }
+        },
+        "if": {
+          "properties": {
+            "assertion": {
+              "const": "asynchronous"
+            },
+            "deassertion": {
+              "const": "asynchronous"
+            }
+          }
+        },
+        "else": {
+          "required": [
+            "clock_domain_id"
+          ]
+        }
+      }
+    },
+    "block_budgets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 65536,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "block_id",
+          "area_mm2",
+          "static_power_mw",
+          "dynamic_power_mw",
+          "latency",
+          "throughput",
+          "clock_domain_ids",
+          "power_domain_id",
+          "thermal_flux_w_per_cm2"
+        ],
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "area_mm2": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          },
+          "static_power_mw": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          },
+          "dynamic_power_mw": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          },
+          "latency": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "latency_ceiling_cycles",
+                  "clock_domain_id"
+                ],
+                "properties": {
+                  "latency_ceiling_cycles": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,8})$"
+                  },
+                  "clock_domain_id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "latency_ceiling_s"
+                ],
+                "properties": {
+                  "latency_ceiling_s": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+                  }
+                }
+              }
+            ]
+          },
+          "throughput": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "items_per_s"
+            ],
+            "properties": {
+              "items_per_s": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+              }
+            }
+          },
+          "clock_domain_ids": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            }
+          },
+          "power_domain_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "thermal_flux_w_per_cm2": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          },
+          "memory_self_test": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mbist_area_mm2",
+              "mbist_power_mw",
+              "repair_area_mm2",
+              "repair_power_mw"
+            ],
+            "properties": {
+              "mbist_area_mm2": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+              },
+              "mbist_power_mw": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+              },
+              "repair_area_mm2": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+              },
+              "repair_power_mw": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "boundary_obligations": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 65536,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "obligation_id",
+          "from_block_id",
+          "to_block_id",
+          "handshake",
+          "latency",
+          "crossing",
+          "power_precondition_domain_id"
+        ],
+        "properties": {
+          "obligation_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "from_block_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "to_block_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "handshake": {
+            "enum": [
+              "valid_ready",
+              "request_acknowledge_four_phase",
+              "request_acknowledge_two_phase",
+              "credit",
+              "none"
+            ]
+          },
+          "latency": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "latency_ceiling_cycles",
+                  "clock_domain_id"
+                ],
+                "properties": {
+                  "latency_ceiling_cycles": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,8})$"
+                  },
+                  "clock_domain_id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "latency_ceiling_s"
+                ],
+                "properties": {
+                  "latency_ceiling_s": {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+                  }
+                }
+              }
+            ]
+          },
+          "crossing": {
+            "enum": [
+              "same_domain",
+              "synchronised_crossing",
+              "asynchronous_or_unclocked"
+            ]
+          },
+          "power_precondition_domain_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "max_in_flight": {
+            "type": "string",
+            "pattern": "^[1-9][0-9]{0,8}$"
+          },
+          "reset_precondition_domain_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "handshake": {
+                  "const": "credit"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "max_in_flight"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "max_in_flight"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "handshake": {
+                  "enum": [
+                    "valid_ready",
+                    "credit"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "latency": {
+                  "required": [
+                    "latency_ceiling_cycles"
+                  ]
+                },
+                "crossing": {
+                  "not": {
+                    "const": "asynchronous_or_unclocked"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
