@@ -1,0 +1,3485 @@
+{
+  "cases": [
+    {
+      "case_id": "admit-virtual",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "an admission of a virtual operation without local authority"
+    },
+    {
+      "case_id": "refuse-with-reasons",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "decision": "refuse",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [
+          "budget_exhausted"
+        ],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a refusal names its reasons"
+    },
+    {
+      "case_id": "unknown-with-reasons",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "decision": "unknown",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [
+          "precondition_unobserved"
+        ],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "an unknown decision names its reasons"
+    },
+    {
+      "case_id": "admit-physical-with-authority",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "physical",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "local-authority-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a physical admission names the effective local authority"
+    },
+    {
+      "case_id": "physical-refusal-without-authority",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "decision": "refuse",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "physical",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "no_effective_local_authority",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [
+          "no_local_authority"
+        ],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a physical refusal may record that no effective local authority existed"
+    },
+    {
+      "case_id": "physical-unknown-with-authority",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "decision": "unknown",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "physical",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "local-authority-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [
+          "precondition_unobserved"
+        ],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a physical unknown decision may name the local authority"
+    },
+    {
+      "case_id": "physical-admit-no-effective-authority",
+      "expected_issues": [
+        {
+          "keyword": "additionalProperties",
+          "message": "does not meet additionalProperties at schema /allOf/2/then/properties/local_authority_ref/additionalProperties",
+          "pointer": "/local_authority_ref"
+        },
+        {
+          "keyword": "required",
+          "message": "lacks \"namespace\", \"entity_id\", \"revision\", \"kind\", \"digest\", \"authority_ref\"",
+          "pointer": "/local_authority_ref"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "physical",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "no_effective_local_authority",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a physical admission names a present local authority"
+    },
+    {
+      "case_id": "physical-refusal-wrong-absence",
+      "expected_issues": [
+        {
+          "keyword": "oneOf",
+          "message": "does not meet oneOf at schema /allOf/3/then/properties/local_authority_ref/oneOf",
+          "pointer": "/local_authority_ref"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "refuse",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "physical",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [
+          "no_local_authority"
+        ],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a physical refusal never says it was not a physical command"
+    },
+    {
+      "case_id": "non-physical-with-authority",
+      "expected_issues": [
+        {
+          "keyword": "additionalProperties",
+          "message": "does not meet additionalProperties at schema /allOf/4/then/properties/local_authority_ref/additionalProperties",
+          "pointer": "/local_authority_ref"
+        },
+        {
+          "keyword": "required",
+          "message": "lacks \"state\", \"reason\"",
+          "pointer": "/local_authority_ref"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "local-authority-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a non-physical decision records the absence of a physical command"
+    },
+    {
+      "case_id": "non-physical-no-effective-authority",
+      "expected_issues": [
+        {
+          "keyword": "enum",
+          "message": "does not meet enum at schema /allOf/4/then/properties/local_authority_ref/properties/reason/enum",
+          "pointer": "/local_authority_ref/reason"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "no_effective_local_authority",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a non-physical decision gives the not-a-physical-command reason"
+    },
+    {
+      "case_id": "foreign-schema-id",
+      "expected_issues": [
+        {
+          "keyword": "const",
+          "message": "does not meet const at schema /properties/envelope/allOf/1/properties/schema_family_and_version/properties/schema_id/const",
+          "pointer": "/envelope/schema_family_and_version/schema_id"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.operation_request.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "the envelope names this record's own schema id"
+    },
+    {
+      "case_id": "too-many-reason-codes",
+      "expected_issues": [
+        {
+          "keyword": "maxItems",
+          "message": "does not meet maxItems at schema /properties/reason_codes/maxItems",
+          "pointer": "/reason_codes"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "refuse",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [
+          "reason_0",
+          "reason_1",
+          "reason_2",
+          "reason_3",
+          "reason_4",
+          "reason_5",
+          "reason_6",
+          "reason_7",
+          "reason_8",
+          "reason_9",
+          "reason_10",
+          "reason_11",
+          "reason_12",
+          "reason_13",
+          "reason_14",
+          "reason_15",
+          "reason_16",
+          "reason_17",
+          "reason_18",
+          "reason_19",
+          "reason_20",
+          "reason_21",
+          "reason_22",
+          "reason_23",
+          "reason_24",
+          "reason_25",
+          "reason_26",
+          "reason_27",
+          "reason_28",
+          "reason_29",
+          "reason_30",
+          "reason_31",
+          "reason_32",
+          "reason_33",
+          "reason_34",
+          "reason_35",
+          "reason_36",
+          "reason_37",
+          "reason_38",
+          "reason_39",
+          "reason_40",
+          "reason_41",
+          "reason_42",
+          "reason_43",
+          "reason_44",
+          "reason_45",
+          "reason_46",
+          "reason_47",
+          "reason_48",
+          "reason_49",
+          "reason_50",
+          "reason_51",
+          "reason_52",
+          "reason_53",
+          "reason_54",
+          "reason_55",
+          "reason_56",
+          "reason_57",
+          "reason_58",
+          "reason_59",
+          "reason_60",
+          "reason_61",
+          "reason_62",
+          "reason_63",
+          "reason_64"
+        ],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "at most 64 reason codes"
+    },
+    {
+      "case_id": "admit-with-reasons",
+      "expected_issues": [
+        {
+          "keyword": "maxItems",
+          "message": "does not meet maxItems at schema /allOf/0/then/properties/reason_codes/maxItems",
+          "pointer": "/reason_codes"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [
+          "note"
+        ],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "an admission carries no reason codes"
+    },
+    {
+      "case_id": "refuse-without-reasons",
+      "expected_issues": [
+        {
+          "keyword": "minItems",
+          "message": "does not meet minItems at schema /allOf/1/then/properties/reason_codes/minItems",
+          "pointer": "/reason_codes"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "refuse",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a refusal names at least one reason"
+    },
+    {
+      "case_id": "unknown-without-reasons",
+      "expected_issues": [
+        {
+          "keyword": "minItems",
+          "message": "does not meet minItems at schema /allOf/1/then/properties/reason_codes/minItems",
+          "pointer": "/reason_codes"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "unknown",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "an unknown decision names at least one reason"
+    },
+    {
+      "case_id": "physical-without-authority",
+      "expected_issues": [
+        {
+          "keyword": "additionalProperties",
+          "message": "does not meet additionalProperties at schema /allOf/2/then/properties/local_authority_ref/additionalProperties",
+          "pointer": "/local_authority_ref"
+        },
+        {
+          "keyword": "required",
+          "message": "lacks \"namespace\", \"entity_id\", \"revision\", \"kind\", \"digest\", \"authority_ref\"",
+          "pointer": "/local_authority_ref"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "physical",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a physical command needs the effective local authority, not its absence"
+    },
+    {
+      "case_id": "request-without-digest",
+      "expected_issues": [
+        {
+          "keyword": "type",
+          "message": "does not meet type at schema /properties/request_ref/allOf/1/properties/digest/type",
+          "pointer": "/request_ref/digest"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "the request reference pins the request bytes"
+    },
+    {
+      "case_id": "request-of-another-kind",
+      "expected_issues": [
+        {
+          "keyword": "const",
+          "message": "does not meet const at schema /properties/request_ref/allOf/1/properties/kind/const",
+          "pointer": "/request_ref/kind"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "the request reference names an operation request"
+    },
+    {
+      "case_id": "missing-local-authority",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"local_authority_ref\"",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "the local authority or its absence is required"
+    },
+    {
+      "case_id": "unknown-member",
+      "expected_issues": [
+        {
+          "keyword": "additionalProperties",
+          "message": "does not meet additionalProperties at schema /additionalProperties",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "note": "x",
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "the admission record is closed"
+    },
+    {
+      "case_id": "no-policy",
+      "expected_issues": [
+        {
+          "keyword": "minItems",
+          "message": "does not meet minItems at schema /properties/policy_and_profile_refs/minItems",
+          "pointer": "/policy_and_profile_refs"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "at least one policy or profile is named"
+    },
+    {
+      "case_id": "decision-spelling",
+      "expected_issues": [
+        {
+          "keyword": "enum",
+          "message": "does not meet enum at schema /properties/decision/enum",
+          "pointer": "/decision"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "ADMIT",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "the decision is one of the three closed lower-case values"
+    },
+    {
+      "case_id": "reason-code-syntax",
+      "expected_issues": [
+        {
+          "keyword": "pattern",
+          "message": "does not meet pattern at schema /properties/reason_codes/items/pattern",
+          "pointer": "/reason_codes/0"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "refuse",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [
+          "Budget Exhausted"
+        ],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "a reason code is a lowercase token"
+    },
+    {
+      "case_id": "authority-absence-reason",
+      "expected_issues": [
+        {
+          "keyword": "oneOf",
+          "message": "does not meet oneOf at schema /properties/local_authority_ref/oneOf",
+          "pointer": "/local_authority_ref"
+        },
+        {
+          "keyword": "enum",
+          "message": "does not meet enum at schema /allOf/4/then/properties/local_authority_ref/properties/reason/enum",
+          "pointer": "/local_authority_ref/reason"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.admission_record"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "forgot",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "the local authority absence reason is closed"
+    },
+    {
+      "case_id": "wrong-record-kind",
+      "expected_issues": [
+        {
+          "keyword": "const",
+          "message": "does not meet const at schema /properties/envelope/allOf/1/properties/kind/properties/record_kind/const",
+          "pointer": "/envelope/kind/record_kind"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "decision": "admit",
+        "envelope": {
+          "authority_ref": {
+            "reason": "approval_pending",
+            "state": "absent"
+          },
+          "created_at_with_quality": {
+            "clock_quality": "synchronized",
+            "uncertainty": {
+              "bound_ns": "1000000"
+            },
+            "utc": "2026-11-26T12:00:00Z"
+          },
+          "data_classification": {
+            "compartments": [
+              "A"
+            ],
+            "data_class": "pilot",
+            "profile_ref": {
+              "reason": "profile_not_yet_hosted",
+              "state": "absent"
+            }
+          },
+          "envelope_schema": "circuit_core.envelope.v1",
+          "extensions": {},
+          "kind": {
+            "lineage": "original",
+            "record_kind": "circuit_core.operation_request"
+          },
+          "producer_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          },
+          "record_id": {
+            "entity_id": "rec-1",
+            "namespace": "circuit-core"
+          },
+          "schema_family_and_version": {
+            "minor": "0",
+            "schema_id": "circuit_core.admission_record.v1"
+          },
+          "simulation_or_physical_discriminator": "virtual",
+          "source_refs": []
+        },
+        "expiry_and_revocation_policy_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "expiry-1",
+          "kind": "circuit_core.thing",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "local_authority_ref": {
+          "reason": "not_a_physical_command",
+          "state": "absent"
+        },
+        "policy_and_profile_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "policy-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "precondition_observation_refs": [
+          {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "entity_id": "obs-1",
+            "kind": "circuit_core.thing",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        ],
+        "reason_codes": [],
+        "request_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+          "entity_id": "request-1",
+          "kind": "circuit_core.operation_request",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        }
+      },
+      "rule": "the envelope names the admission record kind"
+    }
+  ],
+  "schema_id": "circuit_core.admission_record.v1",
+  "source": "the circuit_core.admission_record.v1 design"
+}

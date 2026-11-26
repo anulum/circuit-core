@@ -92,6 +92,12 @@ table's resources under those ids, so no reference is fetched. The hosted schema
   immutable inputs, expected state versions, an admission policy and a budget. It is neither physical authority nor
   proof of execution and names no admission result. Its envelope's evidence discriminator names the class of the
   requested operation; one expected version per authority is a domain rule the schema does not check.
+- `circuit_core.admission_record.v1`, the decision (admit, refuse or unknown) on one immutable operation request,
+  under named policies and profiles and observed preconditions. An admission names no reason; a refusal or an unknown
+  decision names at least one. A physical admission names the effective local authority; a physical refusal or
+  unknown decision names it or records that none existed; a non-physical decision records that it was not a physical
+  command. That the decision's class equals its request's, and which of several decisions is current, are domain
+  rules.
 
 Validate one record file against one hosted schema:
 
@@ -107,7 +113,7 @@ text reaches the caller, and no input makes validation raise.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact issues
 it yields: 15 admitted forms and 27 refusals for the envelope, 4 and 16 for the entity reference, 3 and 12 for the operation
-request. The validator is
+request, 6 and 19 for the admission record. The validator is
 development tooling until a runtime package is designed for the CIRCUIT repositories; a consumer resolves a schema by
 pinned bytes, keeping a copy that names its digest and this repository's commit.
 

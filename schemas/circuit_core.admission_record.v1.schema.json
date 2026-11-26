@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gotm:schema:circuit_core.admission_record.v1",
+  "title": "circuit_core.admission_record.v1",
+  "description": "The decision on one immutable operation request: admit, refuse or unknown, under the named policies and profiles and the observed preconditions. A refusal or an unknown decision names its reasons; an admission names none. The envelope's evidence discriminator names the class of the admitted operation, and a physical admission also needs the effective local authority, since a platform lease alone is not enough; a physical refusal or unknown decision may record that no effective local authority existed, and a non-physical decision records that it was not a physical command. That the decision's class equals its request's class, and which of several decisions on one request is current, are domain rules the schema does not check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope",
+    "request_ref",
+    "decision",
+    "policy_and_profile_refs",
+    "precondition_observation_refs",
+    "local_authority_ref",
+    "expiry_and_revocation_policy_ref",
+    "reason_codes"
+  ],
+  "properties": {
+    "envelope": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1"
+        },
+        {
+          "properties": {
+            "kind": {
+              "properties": {
+                "record_kind": {
+                  "const": "circuit_core.admission_record"
+                },
+                "lineage": {
+                  "const": "original"
+                }
+              }
+            },
+            "schema_family_and_version": {
+              "properties": {
+                "schema_id": {
+                  "const": "circuit_core.admission_record.v1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "request_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_core.operation_request"
+            }
+          }
+        }
+      ]
+    },
+    "decision": {
+      "enum": [
+        "admit",
+        "refuse",
+        "unknown"
+      ]
+    },
+    "policy_and_profile_refs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+      }
+    },
+    "precondition_observation_refs": {
+      "type": "array",
+      "maxItems": 4096,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+      }
+    },
+    "local_authority_ref": {
+      "oneOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "absent"
+            },
+            "reason": {
+              "enum": [
+                "not_a_physical_command",
+                "no_effective_local_authority"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "expiry_and_revocation_policy_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+    },
+    "reason_codes": {
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,63}$"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "admit"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason_codes": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "refuse",
+              "unknown"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason_codes": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "envelope": {
+                "properties": {
+                  "simulation_or_physical_discriminator": {
+                    "const": "physical"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "decision": {
+                "const": "admit"
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "local_authority_ref": {
+            "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "envelope": {
+                "properties": {
+                  "simulation_or_physical_discriminator": {
+                    "const": "physical"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "decision": {
+                "enum": [
+                  "refuse",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "local_authority_ref": {
+            "oneOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "state",
+                  "reason"
+                ],
+                "properties": {
+                  "state": {
+                    "const": "absent"
+                  },
+                  "reason": {
+                    "enum": [
+                      "no_effective_local_authority"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "envelope": {
+              "properties": {
+                "simulation_or_physical_discriminator": {
+                  "const": "physical"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "local_authority_ref": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "state",
+              "reason"
+            ],
+            "properties": {
+              "state": {
+                "const": "absent"
+              },
+              "reason": {
+                "enum": [
+                  "not_a_physical_command"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

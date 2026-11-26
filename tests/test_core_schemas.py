@@ -486,6 +486,7 @@ def test_every_hosted_schema_has_its_golden_cases() -> None:
         "circuit_core.envelope.v1",
         "circuit_core.entity_reference.v1",
         "circuit_core.operation_request.v1",
+        "circuit_core.admission_record.v1",
     )
     for schema_id in HOSTED_SCHEMA_IDS:
         golden = Path(__file__).parent / "fixtures" / f"{schema_id}.golden_cases.json"
