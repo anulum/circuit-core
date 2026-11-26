@@ -276,7 +276,21 @@
         "profile_ref": {
           "oneOf": [
             {
-              "$ref": "#/$defs/entity_reference"
+              "allOf": [
+                {
+                  "$ref": "#/$defs/entity_reference"
+                },
+                {
+                  "properties": {
+                    "digest": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "circuit_core.data_handling_profile"
+                    }
+                  }
+                }
+              ]
             },
             {
               "type": "object",
@@ -291,7 +305,6 @@
                 },
                 "reason": {
                   "enum": [
-                    "profile_not_yet_hosted",
                     "is_a_data_handling_profile"
                   ]
                 }

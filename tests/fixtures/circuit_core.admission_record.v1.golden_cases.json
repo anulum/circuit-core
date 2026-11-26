@@ -24,8 +24,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -154,8 +164,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -286,8 +306,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -418,8 +448,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -558,8 +598,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -690,8 +740,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -843,8 +903,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -979,8 +1049,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -1122,8 +1202,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -1268,8 +1358,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -1404,8 +1504,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -1540,8 +1650,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -1742,8 +1862,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -1880,8 +2010,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -2016,8 +2156,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -2157,8 +2307,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -2293,8 +2453,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -2432,8 +2602,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -2568,8 +2748,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -2700,8 +2890,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -2837,8 +3037,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -2958,8 +3168,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -3094,8 +3314,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -3237,8 +3467,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",
@@ -3373,8 +3613,18 @@
             ],
             "data_class": "pilot",
             "profile_ref": {
-              "reason": "profile_not_yet_hosted",
-              "state": "absent"
+              "authority_ref": {
+                "entity_id": "owner",
+                "namespace": "anulum"
+              },
+              "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+              "entity_id": "data-handling-profile-1",
+              "kind": "circuit_core.data_handling_profile",
+              "namespace": "circuit-core",
+              "revision": {
+                "form": "immutable",
+                "value": "1"
+              }
             }
           },
           "envelope_schema": "circuit_core.envelope.v1",

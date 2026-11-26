@@ -74,7 +74,7 @@ SCHEMA_TABLE: Final[Mapping[str, PinnedSchema]] = MappingProxyType(
     {
         "circuit_core.envelope.v1": PinnedSchema(
             Path("schemas") / "circuit_core.envelope.v1.schema.json",
-            "f5f7a242fbaaf07e23982807fdc88677eb034de9f614eef990fb34fc479cf98c",
+            "c98159bb2f513a0e4fbf7245e4033087671eb7d45e37306bc643c08673b02a5c",
             (EMT_SCHEMA_ID,),
             vendor=False,
         ),

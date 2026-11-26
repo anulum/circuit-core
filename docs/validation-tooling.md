@@ -112,7 +112,7 @@ the `$ref` token, so a path that meets a reference continues at the referenced l
 text reaches the caller, and no input makes validation raise.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact issues
-it yields: 16 admitted forms and 28 refusals for the envelope, 4 and 16 for the entity reference, 3 and 12 for the operation
+it yields: 16 admitted forms and 31 refusals for the envelope, 4 and 16 for the entity reference, 3 and 12 for the operation
 request, 6 and 19 for the admission record. The validator is
 development tooling until a runtime package is designed for the CIRCUIT repositories; a consumer resolves a schema by
 pinned bytes, keeping a copy that names its digest and this repository's commit.
