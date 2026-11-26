@@ -481,8 +481,12 @@ ENTITY_CASES = json.loads(ENTITY_GOLDEN.read_text(encoding="utf-8"))["cases"]
 
 
 def test_every_hosted_schema_has_its_golden_cases() -> None:
-    """Each hosted schema id has a golden file, and the table hosts exactly those two schemas."""
-    assert HOSTED_SCHEMA_IDS == ("circuit_core.envelope.v1", "circuit_core.entity_reference.v1")
+    """Each hosted schema id has a golden file, and the table hosts exactly these schemas."""
+    assert HOSTED_SCHEMA_IDS == (
+        "circuit_core.envelope.v1",
+        "circuit_core.entity_reference.v1",
+        "circuit_core.operation_request.v1",
+    )
     for schema_id in HOSTED_SCHEMA_IDS:
         golden = Path(__file__).parent / "fixtures" / f"{schema_id}.golden_cases.json"
         assert json.loads(golden.read_text(encoding="utf-8"))["schema_id"] == schema_id
@@ -621,3 +625,37 @@ def test_the_command_line_stops_reading_one_byte_beyond_the_bound(tmp_path: Path
     assert json.loads(out.getvalue())["issues"] == [
         {"keyword": "limit", "message": f"more than {MAX_BYTES} bytes", "pointer": ""}
     ]
+
+
+ALL_GOLDEN = [
+    (schema_id, case)
+    for schema_id in HOSTED_SCHEMA_IDS
+    for case in json.loads(
+        (Path(__file__).parent / "fixtures" / f"{schema_id}.golden_cases.json").read_text(
+            encoding="utf-8"
+        )
+    )["cases"]
+]
+
+
+@pytest.mark.parametrize(
+    ("schema_id", "case"), ALL_GOLDEN, ids=[f"{sid}:{case['case_id']}" for sid, case in ALL_GOLDEN]
+)
+def test_every_hosted_golden_case_yields_exactly_its_expected_issues(
+    schema_id: str, case: dict[str, object]
+) -> None:
+    """Every golden case of every hosted schema gives exactly its expected issues.
+
+    Parameters
+    ----------
+    schema_id : str
+        The hosted schema the case belongs to.
+    case : dict[str, object]
+        One golden case and its expected schema outcome.
+    """
+    issues = validate(schema_id, json.dumps(case["input"]).encode())
+    expected_issues = cast(list[dict[str, str]], case["expected_issues"])
+    assert issues == tuple(SchemaIssue(**issue) for issue in expected_issues)
+    assert (issues == ()) is (case["expected_schema"] == "accept")
+    if case["expected_schema"] == "refuse":
+        assert case["rule"]

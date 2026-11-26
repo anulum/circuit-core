@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gotm:schema:circuit_core.operation_request.v1",
+  "title": "circuit_core.operation_request.v1",
+  "description": "A request to run one allowlisted operation through one provider, with immutable inputs, the expected state versions, the admission policy and the budget that apply. It is neither physical authority nor proof of execution, and it names no admission result: a decision is a separate record. The envelope's evidence discriminator names the class of the requested operation: design_only for an operation that produces no result, virtual or built for simulation or build work, and physical for an operation on physical equipment. One expected version per authority is a domain rule the schema does not check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope",
+    "operation_ref",
+    "provider_profile_ref",
+    "inputs_refs",
+    "route_step_attempt_ref",
+    "idempotency_key",
+    "expected_state_versions",
+    "admission_policy_ref",
+    "budget_ref"
+  ],
+  "properties": {
+    "envelope": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1"
+        },
+        {
+          "properties": {
+            "kind": {
+              "properties": {
+                "record_kind": {
+                  "const": "circuit_core.operation_request"
+                },
+                "lineage": {
+                  "const": "original"
+                }
+              }
+            },
+            "schema_family_and_version": {
+              "properties": {
+                "schema_id": {
+                  "const": "circuit_core.operation_request.v1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "operation_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+    },
+    "provider_profile_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+    },
+    "inputs_refs": {
+      "type": "array",
+      "maxItems": 4096,
+      "uniqueItems": true,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+          },
+          {
+            "properties": {
+              "digest": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "route_step_attempt_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._~:-]{1,128}$"
+    },
+    "expected_state_versions": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "authority_ref",
+          "version"
+        ],
+        "properties": {
+          "authority_ref": {
+            "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._~:-]{1,128}$"
+          }
+        }
+      }
+    },
+    "admission_policy_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+    },
+    "budget_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+    }
+  }
+}

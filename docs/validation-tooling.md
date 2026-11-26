@@ -88,6 +88,10 @@ table's resources under those ids, so no reference is fetched. The hosted schema
   immutable revision or explicit unversioned native identity, typed kind, content digest or explicit absence, and the
   authority that provides it. It is a value that records embed, not a record, so it carries no envelope; the envelope
   holds the same field set inline in this version.
+- `circuit_core.operation_request.v1`, a request to run one allowlisted operation through one provider with
+  immutable inputs, expected state versions, an admission policy and a budget. It is neither physical authority nor
+  proof of execution and names no admission result. Its envelope's evidence discriminator names the class of the
+  requested operation; one expected version per authority is a domain rule the schema does not check.
 
 Validate one record file against one hosted schema:
 
@@ -102,7 +106,8 @@ the `$ref` token, so a path that meets a reference continues at the referenced l
 text reaches the caller, and no input makes validation raise.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact issues
-it yields: 15 admitted forms and 27 refusals for the envelope, 4 and 16 for the entity reference. The validator is
+it yields: 15 admitted forms and 27 refusals for the envelope, 4 and 16 for the entity reference, 3 and 12 for the operation
+request. The validator is
 development tooling until a runtime package is designed for the CIRCUIT repositories; a consumer resolves a schema by
 pinned bytes, keeping a copy that names its digest and this repository's commit.
 
