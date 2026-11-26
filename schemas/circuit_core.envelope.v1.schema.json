@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:gotm:schema:circuit_core.envelope.v1",
   "title": "circuit_core.envelope.v1",
-  "description": "The common envelope every circuit_<owner>.<record>.v1 payload embeds as its member envelope (CR-83).",
+  "description": "The common envelope every circuit_<owner>.<record>.v1 payload embeds as its member envelope.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -431,7 +431,7 @@
   },
   "$defs": {
     "entity_reference": {
-      "description": "The C01 EntityReference field set, inline until S-C01 hosts the same shape.",
+      "description": "The entity reference field set, held inline in this version.",
       "type": "object",
       "additionalProperties": false,
       "required": [

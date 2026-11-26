@@ -45,7 +45,7 @@ from referencing import Registry
 from referencing.jsonschema import DRAFT202012, Schema
 
 SCHEMA_ID: Final = "circuit_core.envelope.v1"
-SCHEMA_SHA256: Final = "3825b41e3c3a638668d650af910401a34b7c66f0ecbdb061918cd3916b9a2f76"
+SCHEMA_SHA256: Final = "41046d447175eb7117c278f9c173350a37ef650a669a0abdb17d5c6dc2ab6ee8"
 EMT_SCHEMA_URI: Final = "urn:gotm:schema:evidence_manifest_toolkit.manifest.v1"
 EMT_SCHEMA_SHA256: Final = "06028ae6f76b8be9ef313827ed384bb9412e75b04fb33365d572c7e784282f9d"
 ROOT: Final = Path(__file__).resolve().parents[1]

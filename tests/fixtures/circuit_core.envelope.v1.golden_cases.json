@@ -569,7 +569,7 @@
           }
         ]
       },
-      "rule": "an authority given as a full C01 reference"
+      "rule": "an authority given as a full entity reference"
     },
     {
       "case_id": "clock-unknown-absent-bound",
@@ -1212,7 +1212,7 @@
           }
         ]
       },
-      "rule": "the C22 profile named by a full C01 reference"
+      "rule": "the data-handling profile named by a full entity reference"
     },
     {
       "case_id": "successor-without-predecessor",
@@ -1296,7 +1296,7 @@
           }
         ]
       },
-      "rule": "X-1: a successor must name its predecessor"
+      "rule": "a successor must name its predecessor"
     },
     {
       "case_id": "original-with-predecessor",
@@ -1386,7 +1386,7 @@
           }
         ]
       },
-      "rule": "X-1: an original names no predecessor"
+      "rule": "an original names no predecessor"
     },
     {
       "case_id": "unknown-clock-with-bound",
@@ -1475,7 +1475,7 @@
           }
         ]
       },
-      "rule": "R6: an unknown clock carries the absent bound"
+      "rule": "an unknown clock carries the absent bound"
     },
     {
       "case_id": "quarantine-mislabelled",
@@ -1559,7 +1559,7 @@
           }
         ]
       },
-      "rule": "C22/D-5: C present requires quarantined_c"
+      "rule": "compartment C present requires quarantined_c"
     },
     {
       "case_id": "enclave-without-ids",
@@ -1642,7 +1642,7 @@
           }
         ]
       },
-      "rule": "D-5 Q2: D requires compartment_ids"
+      "rule": "compartment D requires compartment_ids"
     },
     {
       "case_id": "co-mingling-undecided",
@@ -1729,7 +1729,7 @@
           }
         ]
       },
-      "rule": "D-5 Q1: two ids require the co-mingling decision"
+      "rule": "two compartment ids require the co-mingling decision"
     },
     {
       "case_id": "ids-without-enclave",
@@ -1815,7 +1815,7 @@
           }
         ]
       },
-      "rule": "D-5 Q2: compartment_ids only with D"
+      "rule": "compartment_ids only with compartment D"
     },
     {
       "case_id": "decision-without-two-ids",
@@ -1907,7 +1907,7 @@
           }
         ]
       },
-      "rule": "D-5 Q1: a co-mingling decision only with two or more ids"
+      "rule": "a co-mingling decision only with two or more compartment ids"
     },
     {
       "case_id": "public-labelled-pilot",
@@ -2159,7 +2159,7 @@
           }
         ]
       },
-      "rule": "R8: an extension may not shadow a core field"
+      "rule": "an extension may not shadow a core field"
     },
     {
       "case_id": "extension-not-namespaced",
@@ -2328,7 +2328,7 @@
           }
         ]
       },
-      "rule": "Q3: emulation is a run mode, not an evidence class"
+      "rule": "emulation is a run mode, not an evidence class"
     },
     {
       "case_id": "authority-unknown-reason",
@@ -2412,7 +2412,7 @@
           }
         ]
       },
-      "rule": "R7: the authority absence reason is closed"
+      "rule": "the authority absence reason is closed"
     },
     {
       "case_id": "entity-subset",
@@ -2492,7 +2492,7 @@
           }
         ]
       },
-      "rule": "Q1: the full C01 field set"
+      "rule": "the full entity reference field set"
     },
     {
       "case_id": "record-kind-syntax",
@@ -2576,7 +2576,7 @@
           }
         ]
       },
-      "rule": "Q4: record_kind is circuit_<owner>.<token>"
+      "rule": "record_kind is circuit_<owner>.<token>"
     },
     {
       "case_id": "unknown-major",
@@ -2660,7 +2660,7 @@
           }
         ]
       },
-      "rule": "X-1: the schema id carries its major"
+      "rule": "the schema id carries its major version"
     },
     {
       "case_id": "local-time",
@@ -2824,7 +2824,7 @@
           }
         ]
       },
-      "rule": "R5: every source entry states its retention"
+      "rule": "every source entry states its retention"
     },
     {
       "case_id": "source-ref-not-emt",
@@ -2908,7 +2908,7 @@
           }
         ]
       },
-      "rule": "R5: source refs are EMT source references"
+      "rule": "source refs are EMT source references"
     },
     {
       "case_id": "numeric-minor",
@@ -3242,7 +3242,7 @@
           }
         ]
       },
-      "rule": "C22: the profile absence reason is closed"
+      "rule": "the data-handling profile absence reason is closed"
     },
     {
       "case_id": "profile-missing",
@@ -3322,7 +3322,7 @@
           }
         ]
       },
-      "rule": "C22: the classification names its profile or its absence"
+      "rule": "the classification names its data-handling profile or its absence"
     },
     {
       "case_id": "utc-out-of-range",
@@ -3490,9 +3490,9 @@
           }
         ]
       },
-      "rule": "D-5 Q2: D requires compartment_ids even under C"
+      "rule": "compartment D requires compartment_ids even under compartment C"
     }
   ],
   "schema_id": "circuit_core.envelope.v1",
-  "source": "S-ENV design 5d1d5483 and review 43c53bae"
+  "source": "the circuit_core.envelope.v1 design and its review"
 }
