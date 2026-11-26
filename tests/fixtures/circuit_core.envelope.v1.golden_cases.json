@@ -3491,6 +3491,168 @@
         ]
       },
       "rule": "compartment D requires compartment_ids even under compartment C"
+    },
+    {
+      "case_id": "profile-record-names-no-profile",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "is_a_data_handling_profile",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.data_handling_profile"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.data_handling_profile.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "a data-handling profile cannot name itself, so it records that it is one"
+    },
+    {
+      "case_id": "self-absence-on-another-record",
+      "expected_issues": [
+        {
+          "keyword": "not",
+          "message": "does not meet not at schema /allOf/0/then/properties/data_classification/properties/profile_ref/not",
+          "pointer": "/data_classification/profile_ref"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "is_a_data_handling_profile",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "only a data-handling profile may record that it is one"
     }
   ],
   "schema_id": "circuit_core.envelope.v1",

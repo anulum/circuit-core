@@ -291,7 +291,8 @@
                 },
                 "reason": {
                   "enum": [
-                    "profile_not_yet_hosted"
+                    "profile_not_yet_hosted",
+                    "is_a_data_handling_profile"
                   ]
                 }
               }
@@ -583,5 +584,42 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "kind": {
+              "properties": {
+                "record_kind": {
+                  "const": "circuit_core.data_handling_profile"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data_classification": {
+            "properties": {
+              "profile_ref": {
+                "not": {
+                  "properties": {
+                    "reason": {
+                      "const": "is_a_data_handling_profile"
+                    }
+                  },
+                  "required": [
+                    "reason"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }

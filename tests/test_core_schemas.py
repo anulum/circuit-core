@@ -107,11 +107,11 @@ def test_every_reference_target_is_a_pinned_dependency_id() -> None:
     assert used | set(HOSTED_SCHEMA_IDS) == set(SCHEMA_TABLE)
 
 
-def test_the_golden_cases_admit_fifteen_forms_and_refuse_twenty_seven() -> None:
+def test_the_golden_cases_admit_sixteen_forms_and_refuse_twenty_eight() -> None:
     """Every refusal case names the rule it exercises, and the case identifiers are unique."""
     outcomes = [case["expected_schema"] for case in CASES]
-    assert outcomes.count("accept") == 15
-    assert outcomes.count("refuse") == 27
+    assert outcomes.count("accept") == 16
+    assert outcomes.count("refuse") == 28
     assert len({case["case_id"] for case in CASES}) == len(CASES)
     assert all(case["rule"] for case in CASES)
 
