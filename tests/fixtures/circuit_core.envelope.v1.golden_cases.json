@@ -1,0 +1,3498 @@
+{
+  "cases": [
+    {
+      "case_id": "baseline-pilot-virtual",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "A and B give pilot; virtual run; a namespaced extension"
+    },
+    {
+      "case_id": "successor-with-predecessor",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "successor",
+          "predecessor_ref": {
+            "byte_length": "0",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "digest_basis": "raw_bytes",
+            "media_type": "application/octet-stream"
+          },
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "lineage successor names its predecessor's bytes"
+    },
+    {
+      "case_id": "migration-successor",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "migration_successor",
+          "predecessor_ref": {
+            "byte_length": "0",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "digest_basis": "raw_bytes",
+            "media_type": "application/octet-stream"
+          },
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "a migration successor names its source digest"
+    },
+    {
+      "case_id": "design-only",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "design_only",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "the design_only discriminator"
+    },
+    {
+      "case_id": "built",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "built",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "the built discriminator"
+    },
+    {
+      "case_id": "physical",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "physical",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "the physical discriminator"
+    },
+    {
+      "case_id": "authority-entity",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "an authority given as a full C01 reference"
+    },
+    {
+      "case_id": "clock-unknown-absent-bound",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "unknown",
+          "uncertainty": {
+            "reason": "not_measured",
+            "state": "absent"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "an unknown clock with the explicit absent bound"
+    },
+    {
+      "case_id": "public-only",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "B"
+          ],
+          "data_class": "licensed_public",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "B alone gives licensed_public"
+    },
+    {
+      "case_id": "enclave-one-id",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartment_ids": [
+            "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "compartments": [
+            "D",
+            "A"
+          ],
+          "data_class": "internal_exception",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "D with one agreement id gives internal_exception"
+    },
+    {
+      "case_id": "enclave-co-mingling-decided",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "co_mingling_decision_ref": {
+            "byte_length": "0",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "digest_basis": "raw_bytes",
+            "media_type": "application/octet-stream"
+          },
+          "compartment_ids": [
+            "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          ],
+          "compartments": [
+            "D"
+          ],
+          "data_class": "internal_exception",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "two agreement ids with the owner's co-mingling decision"
+    },
+    {
+      "case_id": "quarantine",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartment_ids": [
+            "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "compartments": [
+            "C",
+            "D"
+          ],
+          "data_class": "quarantined_c",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "C dominates as quarantined_c"
+    },
+    {
+      "case_id": "leased-source",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "lease_ref": {
+                "byte_length": "0",
+                "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+                "digest_basis": "raw_bytes",
+                "media_type": "application/octet-stream"
+              }
+            }
+          }
+        ]
+      },
+      "rule": "a source entry with a retention lease"
+    },
+    {
+      "case_id": "no-sources",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": []
+      },
+      "rule": "no source entries"
+    },
+    {
+      "case_id": "profile-entity",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "authority_ref": {
+              "entity_id": "owner",
+              "namespace": "anulum"
+            },
+            "digest": {
+              "reason": "not_content_addressable",
+              "state": "absent"
+            },
+            "entity_id": "producer-1",
+            "kind": "tool",
+            "namespace": "circuit-core",
+            "revision": {
+              "form": "immutable",
+              "value": "1"
+            }
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "the C22 profile named by a full C01 reference"
+    },
+    {
+      "case_id": "successor-without-predecessor",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"predecessor_ref\"",
+          "pointer": "/kind"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "successor",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "X-1: a successor must name its predecessor"
+    },
+    {
+      "case_id": "original-with-predecessor",
+      "expected_issues": [
+        {
+          "keyword": "not",
+          "message": "does not meet not at schema /properties/kind/then/not",
+          "pointer": "/kind"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "predecessor_ref": {
+            "byte_length": "0",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "digest_basis": "raw_bytes",
+            "media_type": "application/octet-stream"
+          },
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "X-1: an original names no predecessor"
+    },
+    {
+      "case_id": "unknown-clock-with-bound",
+      "expected_issues": [
+        {
+          "keyword": "additionalProperties",
+          "message": "does not meet additionalProperties at schema /properties/created_at_with_quality/then/properties/uncertainty/additionalProperties",
+          "pointer": "/created_at_with_quality/uncertainty"
+        },
+        {
+          "keyword": "required",
+          "message": "lacks \"state\", \"reason\"",
+          "pointer": "/created_at_with_quality/uncertainty"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "unknown",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "R6: an unknown clock carries the absent bound"
+    },
+    {
+      "case_id": "quarantine-mislabelled",
+      "expected_issues": [
+        {
+          "keyword": "const",
+          "message": "does not meet const at schema /properties/data_classification/allOf/0/then/properties/data_class/const",
+          "pointer": "/data_classification/data_class"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "C",
+            "A"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "C22/D-5: C present requires quarantined_c"
+    },
+    {
+      "case_id": "enclave-without-ids",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"compartment_ids\"",
+          "pointer": "/data_classification"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "D"
+          ],
+          "data_class": "internal_exception",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "D-5 Q2: D requires compartment_ids"
+    },
+    {
+      "case_id": "co-mingling-undecided",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"co_mingling_decision_ref\"",
+          "pointer": "/data_classification"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartment_ids": [
+            "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+          ],
+          "compartments": [
+            "D"
+          ],
+          "data_class": "internal_exception",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "D-5 Q1: two ids require the co-mingling decision"
+    },
+    {
+      "case_id": "ids-without-enclave",
+      "expected_issues": [
+        {
+          "keyword": "not",
+          "message": "does not meet not at schema /properties/data_classification/allOf/1/else/not",
+          "pointer": "/data_classification"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartment_ids": [
+            "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "compartments": [
+            "A"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "D-5 Q2: compartment_ids only with D"
+    },
+    {
+      "case_id": "decision-without-two-ids",
+      "expected_issues": [
+        {
+          "keyword": "not",
+          "message": "does not meet not at schema /properties/data_classification/allOf/2/else/not",
+          "pointer": "/data_classification"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "co_mingling_decision_ref": {
+            "byte_length": "0",
+            "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+            "digest_basis": "raw_bytes",
+            "media_type": "application/octet-stream"
+          },
+          "compartment_ids": [
+            "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+          ],
+          "compartments": [
+            "D"
+          ],
+          "data_class": "internal_exception",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "D-5 Q1: a co-mingling decision only with two or more ids"
+    },
+    {
+      "case_id": "public-labelled-pilot",
+      "expected_issues": [
+        {
+          "keyword": "const",
+          "message": "does not meet const at schema /properties/data_classification/allOf/0/else/else/else/properties/data_class/const",
+          "pointer": "/data_classification/data_class"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "max rule: B alone is licensed_public"
+    },
+    {
+      "case_id": "pilot-labelled-public",
+      "expected_issues": [
+        {
+          "keyword": "const",
+          "message": "does not meet const at schema /properties/data_classification/allOf/0/else/else/then/properties/data_class/const",
+          "pointer": "/data_classification/data_class"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "licensed_public",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "max rule: A present is pilot"
+    },
+    {
+      "case_id": "extension-shadows-core",
+      "expected_issues": [
+        {
+          "keyword": "not",
+          "message": "does not meet not at schema /properties/extensions/propertyNames/not",
+          "pointer": "/extensions"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept",
+          "kind.override": 1
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "R8: an extension may not shadow a core field"
+    },
+    {
+      "case_id": "extension-not-namespaced",
+      "expected_issues": [
+        {
+          "keyword": "pattern",
+          "message": "does not meet pattern at schema /properties/extensions/propertyNames/pattern",
+          "pointer": "/extensions"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept",
+          "note": 1
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "extensions are namespaced"
+    },
+    {
+      "case_id": "emulation-discriminator",
+      "expected_issues": [
+        {
+          "keyword": "enum",
+          "message": "does not meet enum at schema /properties/simulation_or_physical_discriminator/enum",
+          "pointer": "/simulation_or_physical_discriminator"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "emulation",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "Q3: emulation is a run mode, not an evidence class"
+    },
+    {
+      "case_id": "authority-unknown-reason",
+      "expected_issues": [
+        {
+          "keyword": "oneOf",
+          "message": "does not meet oneOf at schema /properties/authority_ref/oneOf",
+          "pointer": "/authority_ref"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "forgot",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "R7: the authority absence reason is closed"
+    },
+    {
+      "case_id": "entity-subset",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"authority_ref\"",
+          "pointer": "/producer_ref"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "Q1: the full C01 field set"
+    },
+    {
+      "case_id": "record-kind-syntax",
+      "expected_issues": [
+        {
+          "keyword": "pattern",
+          "message": "does not meet pattern at schema /properties/kind/properties/record_kind/pattern",
+          "pointer": "/kind/record_kind"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "Q4: record_kind is circuit_<owner>.<token>"
+    },
+    {
+      "case_id": "unknown-major",
+      "expected_issues": [
+        {
+          "keyword": "pattern",
+          "message": "does not meet pattern at schema /properties/schema_family_and_version/properties/schema_id/pattern",
+          "pointer": "/schema_family_and_version/schema_id"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "X-1: the schema id carries its major"
+    },
+    {
+      "case_id": "local-time",
+      "expected_issues": [
+        {
+          "keyword": "pattern",
+          "message": "does not meet pattern at schema /properties/created_at_with_quality/properties/utc/pattern",
+          "pointer": "/created_at_with_quality/utc"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00+01:00"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "the creation time is UTC with Z"
+    },
+    {
+      "case_id": "source-without-retention",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"retention\"",
+          "pointer": "/source_refs/0"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            }
+          }
+        ]
+      },
+      "rule": "R5: every source entry states its retention"
+    },
+    {
+      "case_id": "source-ref-not-emt",
+      "expected_issues": [
+        {
+          "keyword": "pattern",
+          "message": "does not meet pattern at schema /properties/source_refs/items/properties/ref/properties/digest/pattern",
+          "pointer": "/source_refs/0/ref/digest"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:bad",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "R5: source refs are EMT source references"
+    },
+    {
+      "case_id": "numeric-minor",
+      "expected_issues": [
+        {
+          "keyword": "type",
+          "message": "does not meet type at schema /properties/schema_family_and_version/properties/minor/type",
+          "pointer": "/schema_family_and_version/minor"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": 0,
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "decimal strings, never JSON numbers"
+    },
+    {
+      "case_id": "unknown-top-member",
+      "expected_issues": [
+        {
+          "keyword": "additionalProperties",
+          "message": "does not meet additionalProperties at schema /additionalProperties",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "payload": {},
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "the envelope is closed"
+    },
+    {
+      "case_id": "missing-extensions",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"extensions\"",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "extensions is required, even empty"
+    },
+    {
+      "case_id": "profile-unknown-reason",
+      "expected_issues": [
+        {
+          "keyword": "oneOf",
+          "message": "does not meet oneOf at schema /properties/data_classification/properties/profile_ref/oneOf",
+          "pointer": "/data_classification/profile_ref"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "forgot",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "C22: the profile absence reason is closed"
+    },
+    {
+      "case_id": "profile-missing",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"profile_ref\"",
+          "pointer": "/data_classification"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot"
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "C22: the classification names its profile or its absence"
+    },
+    {
+      "case_id": "utc-out-of-range",
+      "expected_issues": [
+        {
+          "keyword": "pattern",
+          "message": "does not meet pattern at schema /properties/created_at_with_quality/properties/utc/pattern",
+          "pointer": "/created_at_with_quality/utc"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-13-45T25:61:61Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "A",
+            "B"
+          ],
+          "data_class": "pilot",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "the creation time has valid month, day, hour, minute and second ranges"
+    },
+    {
+      "case_id": "quarantine-enclave-without-ids",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"compartment_ids\"",
+          "pointer": "/data_classification"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "reason": "approval_pending",
+          "state": "absent"
+        },
+        "created_at_with_quality": {
+          "clock_quality": "synchronized",
+          "uncertainty": {
+            "bound_ns": "1000000"
+          },
+          "utc": "2026-11-26T12:00:00Z"
+        },
+        "data_classification": {
+          "compartments": [
+            "C",
+            "D"
+          ],
+          "data_class": "quarantined_c",
+          "profile_ref": {
+            "reason": "profile_not_yet_hosted",
+            "state": "absent"
+          }
+        },
+        "envelope_schema": "circuit_core.envelope.v1",
+        "extensions": {
+          "circuit_flow.note": "kept"
+        },
+        "kind": {
+          "lineage": "original",
+          "record_kind": "circuit_core.design_view"
+        },
+        "producer_ref": {
+          "authority_ref": {
+            "entity_id": "owner",
+            "namespace": "anulum"
+          },
+          "digest": {
+            "reason": "not_content_addressable",
+            "state": "absent"
+          },
+          "entity_id": "producer-1",
+          "kind": "tool",
+          "namespace": "circuit-core",
+          "revision": {
+            "form": "immutable",
+            "value": "1"
+          }
+        },
+        "record_id": {
+          "entity_id": "record-1",
+          "namespace": "circuit-core"
+        },
+        "schema_family_and_version": {
+          "minor": "0",
+          "schema_id": "circuit_core.design_view.v1"
+        },
+        "simulation_or_physical_discriminator": "virtual",
+        "source_refs": [
+          {
+            "ref": {
+              "byte_length": "0",
+              "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "digest_basis": "raw_bytes",
+              "media_type": "application/octet-stream"
+            },
+            "retention": {
+              "reason": "custody_only_no_lease",
+              "state": "absent"
+            }
+          }
+        ]
+      },
+      "rule": "D-5 Q2: D requires compartment_ids even under C"
+    }
+  ],
+  "schema_id": "circuit_core.envelope.v1",
+  "source": "S-ENV design 5d1d5483 and review 43c53bae"
+}

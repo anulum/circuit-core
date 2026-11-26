@@ -120,6 +120,14 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "tools/workflow_yaml.py",
         "workflow-provenance.json",
         "workflow-provenance.json.license",
+        "schemas/circuit_core.envelope.v1.schema.json",
+        "schemas/circuit_core.envelope.v1.schema.json.license",
+        "schemas/vendor/evidence_manifest_toolkit.manifest.v1.schema.json",
+        "schemas/vendor/evidence_manifest_toolkit.manifest.v1.schema.json.license",
+        "tests/fixtures/circuit_core.envelope.v1.golden_cases.json",
+        "tests/fixtures/circuit_core.envelope.v1.golden_cases.json.license",
+        "tests/test_envelope_schema.py",
+        "tools/envelope_schema.py",
     )
 )
 

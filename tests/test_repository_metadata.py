@@ -22,6 +22,7 @@ from jsonschema import Draft202012Validator
 
 from check_repository_metadata import (
     PLANNED_OWNED_SCHEMA_IDS,
+    QUALIFIED_OWNED_SCHEMA_IDS,
     main,
     repository_schema,
     validate_repository_metadata,
@@ -128,7 +129,8 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ("evidence_maturity", "qualified"),
         ("capabilities", ["run"]),
         ("claims", ["equivalent"]),
-        ("qualified_owned_schema_ids", ["circuit_core.envelope.v1"]),
+        ("qualified_owned_schema_ids", []),
+        ("qualified_owned_schema_ids", [*QUALIFIED_OWNED_SCHEMA_IDS, PLANNED_OWNED_SCHEMA_IDS[0]]),
         ("domain_runtime_dependencies", ["sc-neurocore"]),
         ("planned_owned_schema_ids", []),
         ("planned_owned_schema_ids", list(PLANNED_OWNED_SCHEMA_IDS[:1])),

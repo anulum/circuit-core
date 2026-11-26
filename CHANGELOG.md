@@ -14,6 +14,10 @@ CIRCUIT-CORE — repository foundation
 
 Repository foundation and validation tooling are being prepared. There is no released package, contract-kernel package, admission runner, approval verifier, registered record format or hosted service.
 
+### Added
+
+- The common envelope wire schema `circuit_core.envelope.v1`, which every `circuit_<owner>.<record>.v1` payload embeds: record identity, schema family and version, record kind with its lineage (an original, or a successor naming its predecessor's bytes), the full C01 producer and authority references or an explicit absence, the creation time with its clock quality, EMT source references each with a retention lease or an explicit absence, the C22 data classification with its compartment rules and its DataHandlingProfile reference or an explicit absence, the evidence discriminator (design_only, virtual, built, physical) and namespaced extensions that cannot shadow a core field. `tools/envelope_schema.py` validates an envelope's bytes offline against the pinned schema and a pinned copy of the EMT manifest schema, and 42 golden cases witness it. The envelope moves from the planned to the qualified owned schemas; evidence maturity, capabilities and claims are unchanged. referencing becomes a direct development dependency.
+
 ### Security
 
 - The development lock moves virtualenv from 21.14.10 to 21.14.13, which fixes PYSEC-2026-4402 (GHSA-cx6f-vjhg-g3cc, CVE-2026-115586): its bash activation script could copy an unescaped `--prompt` value into PS1. virtualenv is a transitive development tool only. The dependency receipt records the new wheel, its metadata and the one dependency edge that selects it, and every pinned digest follows the changed files. No other package moves.

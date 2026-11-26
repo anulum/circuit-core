@@ -28,7 +28,7 @@ The metadata command is also directly available:
 
     .venv/bin/python tools/check_repository_metadata.py --root . --json
 
-The three fixed inputs are repository-domain.json, schemas/repository-domain.schema.json and requirements-dev.txt. Each read is bounded to one MiB. The expected project, owner, lifecycle, empty capability/claim population, planned schema names and complete toolchain/profile tuple are selected by maintained source. Supplied fields or a substituted schema cannot choose another policy. The command reads no generated capability inventory and never rewrites an input. Its finite descriptor selection is enforced by maintained source without loading a received schema or requiring a runtime schema plugin. It also checks the actual executing interpreter against the selected final Python version; a declared matching version cannot qualify a different runtime.
+The three fixed inputs are repository-domain.json, schemas/repository-domain.schema.json and requirements-dev.txt. Each read is bounded to one MiB. The expected project, owner, lifecycle, empty capability/claim population, qualified and planned schema names and complete toolchain/profile tuple are selected by maintained source. Supplied fields or a substituted schema cannot choose another policy. The command reads no generated capability inventory and never rewrites an input. Its finite descriptor selection is enforced by maintained source without loading a received schema or requiring a runtime schema plugin. It also checks the actual executing interpreter against the selected final Python version; a declared matching version cannot qualify a different runtime.
 
 A planned schema name is a declaration, not registration or support. This local governance schema is not a scientific evidence format. Metadata success does not qualify the installed environment, designs, operation profiles, admission decisions, approvals, current trust or downstream consumers.
 
@@ -73,6 +73,39 @@ The dedicated metadata tests exercise a genuinely different Python interpreter a
 ## Local commit hooks
 
 The local pre-commit configuration runs native Ruff and NumPy docstrings, format checking, strict mypy, the metadata and source-provenance commands, REUSE and strict API documentation. It also runs native Bandit on maintained tooling and Gitleaks on the actual staged source. These checks cover the named current source surfaces; they do not qualify absent project controls, hosted automation or domain results.
+
+## Common envelope wire schema
+
+`schemas/circuit_core.envelope.v1.schema.json` is the common envelope that every `circuit_<owner>.<record>.v1`
+payload embeds as its member `envelope`; its `$id` is `urn:gotm:schema:circuit_core.envelope.v1`. It refers to one
+external resource, the source reference of the EVIDENCE-MANIFEST-TOOLKIT manifest schema, by that schema's own `$id`
+(`urn:gotm:schema:evidence_manifest_toolkit.manifest.v1`), through a copy in `schemas/vendor/` taken from the
+toolkit's main `079b476`. Both files are pinned by SHA-256 in `tools/envelope_schema.py` and checked before use; the
+offline registry holds exactly those two resources, so no reference is fetched.
+
+Validate one envelope file:
+
+    .venv/bin/python tools/envelope_schema.py circuit_core.envelope.v1 envelope.json
+
+The command prints one canonical JSON object and exits 0 for a valid envelope, 1 for an invalid one, 2 for a usage
+error and 3 when a pinned schema is missing or altered. It has no help option. A parse failure or a bound overrun
+(4 MiB, nesting depth 64, the IEEE 754 safe integer range, binary64 numbers, lone surrogates, duplicate member
+names) is one issue at the root; a schema failure names its keyword and its keyword path through the pinned schemas.
+jsonschema's path drops the `$ref` token, so a path that meets a reference continues at the referenced location.
+No interpreter or library text reaches the caller, and no input makes the validator raise.
+
+`tests/fixtures/circuit_core.envelope.v1.golden_cases.json` holds the golden witnesses: 15 admitted forms and 27
+refusals, one per rule, each with the exact issues it yields. The validator is development tooling until a runtime
+package is designed for the CIRCUIT repositories; a consumer resolves the envelope by pinned bytes, keeping a copy
+that names its digest and this repository's commit.
+
+The creation time is checked by its pattern only: the month, day, hour, minute and second must be in range, but a
+calendar-impossible date such as 30 February is still admitted.
+
+A valid envelope is structurally admissible only: whether its references resolve, its authority holds and its
+classification is right is decided by the owning repository's domain checks.
+
+::: envelope_schema
 
 ## Native metadata API
 
