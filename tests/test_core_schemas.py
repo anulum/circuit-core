@@ -4,8 +4,8 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# CIRCUIT-CORE — common envelope wire schema validation
-"""Exercise the pinned envelope schema, its offline EMT reference, its golden cases and the refusals."""
+# CIRCUIT-CORE — wire schema validation for the hosted schemas
+"""Exercise the schema table, the hosted schemas' golden cases, the offline references and the refusals."""
 
 from __future__ import annotations
 
@@ -17,31 +17,42 @@ import re
 import shutil
 import subprocess
 import sys
+import threading
+from functools import partial
 from pathlib import Path
+from typing import cast
 
 import pytest
 
-from envelope_schema import (
-    EMT_SCHEMA_PATH,
-    EMT_SCHEMA_RELATIVE,
-    EMT_SCHEMA_SHA256,
-    EMT_SCHEMA_URI,
+from core_schemas import (
+    EMT_SCHEMA_ID,
     EXIT_INVALID,
     EXIT_UNAVAILABLE,
     EXIT_USAGE,
     EXIT_VALID,
+    HOSTED_SCHEMA_IDS,
     MAX_BYTES,
     MAX_DEPTH,
-    SCHEMA_ID,
-    SCHEMA_PATH,
-    SCHEMA_RELATIVE,
-    SCHEMA_SHA256,
+    ROOT,
+    SCHEMA_TABLE,
+    URI_PREFIX,
+    PinnedSchema,
     SchemaIssue,
     SchemaUnavailableError,
     main,
     pinned_bytes,
-    validate_envelope,
+    validate,
 )
+
+SCHEMA_ID = "circuit_core.envelope.v1"
+SCHEMA_RELATIVE = SCHEMA_TABLE[SCHEMA_ID].relative
+SCHEMA_PATH = ROOT / SCHEMA_RELATIVE
+SCHEMA_SHA256 = SCHEMA_TABLE[SCHEMA_ID].sha256
+EMT_SCHEMA_RELATIVE = SCHEMA_TABLE[EMT_SCHEMA_ID].relative
+EMT_SCHEMA_PATH = ROOT / EMT_SCHEMA_RELATIVE
+EMT_SCHEMA_SHA256 = SCHEMA_TABLE[EMT_SCHEMA_ID].sha256
+EMT_SCHEMA_URI = URI_PREFIX + EMT_SCHEMA_ID
+validate_envelope = partial(validate, SCHEMA_ID)
 
 GOLDEN = Path(__file__).parent / "fixtures" / f"{SCHEMA_ID}.golden_cases.json"
 CASES = json.loads(GOLDEN.read_text(encoding="utf-8"))["cases"]
@@ -81,11 +92,19 @@ def test_both_schema_files_are_the_pinned_bytes() -> None:
 
 
 def test_every_reference_target_is_a_pinned_dependency_id() -> None:
-    """Each ``$ref`` is local or names a pinned dependency by its own ``$id`` (EMT's binding rule)."""
-    references = re.findall(r'"\$ref": "([^"]+)"', SCHEMA_PATH.read_text(encoding="utf-8"))
-    external = {ref.split("#", 1)[0] for ref in references if not ref.startswith("#")}
-    assert references
-    assert external == {json.loads(EMT_SCHEMA_PATH.read_bytes())["$id"]}
+    """Each external ``$ref`` names a table entry the referring schema may use; no entry is unused."""
+    used: set[str] = set()
+    for schema_id, entry in SCHEMA_TABLE.items():
+        text = (ROOT / entry.relative).read_text(encoding="utf-8")
+        assert json.loads(text)["$id"] == URI_PREFIX + schema_id
+        targets = {
+            ref.split("#", 1)[0].removeprefix(URI_PREFIX)
+            for ref in re.findall(r'"\$ref": "([^"]+)"', text)
+            if not ref.startswith("#")
+        }
+        assert targets == set(entry.references)
+        used |= targets
+    assert used | set(HOSTED_SCHEMA_IDS) == set(SCHEMA_TABLE)
 
 
 def test_the_golden_cases_admit_fifteen_forms_and_refuse_twenty_seven() -> None:
@@ -241,7 +260,7 @@ def test_an_oversized_envelope_is_refused_before_parsing() -> None:
 
 
 def _copied_root(tmp_path: Path) -> Path:
-    """Copy the two pinned schema files into a private repository root.
+    """Copy every pinned schema file of the table into a private repository root.
 
     Parameters
     ----------
@@ -254,12 +273,9 @@ def _copied_root(tmp_path: Path) -> Path:
         The copied root.
     """
     root = tmp_path / "root"
-    for relative, source in (
-        (SCHEMA_RELATIVE, SCHEMA_PATH),
-        (EMT_SCHEMA_RELATIVE, EMT_SCHEMA_PATH),
-    ):
-        (root / relative).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, root / relative)
+    for entry in SCHEMA_TABLE.values():
+        (root / entry.relative).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / entry.relative, root / entry.relative)
     return root
 
 
@@ -400,9 +416,9 @@ def test_the_command_line_refuses_a_usage_error(arguments: list[str], tmp_path: 
     status, output = _run(located)
     assert status == EXIT_USAGE
     assert json.loads(output)["error"] in {
-        "usage: envelope_schema.py SCHEMA_ID FILE",
+        "usage: core_schemas.py SCHEMA_ID FILE",
         "unknown schema id",
-        "the envelope file cannot be read",
+        "the record file cannot be read",
     }
 
 
@@ -443,7 +459,7 @@ def test_the_tool_runs_as_a_program(tmp_path: Path) -> None:
             "--branch",
             "--parallel-mode",
             "--source=tools",
-            str(Path(__file__).resolve().parents[1] / "tools" / "envelope_schema.py"),
+            str(Path(__file__).resolve().parents[1] / "tools" / "core_schemas.py"),
             SCHEMA_ID,
             str(envelope_file),
         ],
@@ -456,3 +472,152 @@ def test_the_tool_runs_as_a_program(tmp_path: Path) -> None:
     )
     assert result.returncode == EXIT_VALID, result.stderr
     assert json.loads(result.stdout)["valid"] is True
+
+
+ENTITY_GOLDEN = (
+    Path(__file__).parent / "fixtures" / "circuit_core.entity_reference.v1.golden_cases.json"
+)
+ENTITY_CASES = json.loads(ENTITY_GOLDEN.read_text(encoding="utf-8"))["cases"]
+
+
+def test_every_hosted_schema_has_its_golden_cases() -> None:
+    """Each hosted schema id has a golden file, and the table hosts exactly those two schemas."""
+    assert HOSTED_SCHEMA_IDS == ("circuit_core.envelope.v1", "circuit_core.entity_reference.v1")
+    for schema_id in HOSTED_SCHEMA_IDS:
+        golden = Path(__file__).parent / "fixtures" / f"{schema_id}.golden_cases.json"
+        assert json.loads(golden.read_text(encoding="utf-8"))["schema_id"] == schema_id
+
+
+@pytest.mark.parametrize("case", ENTITY_CASES, ids=[case["case_id"] for case in ENTITY_CASES])
+def test_each_entity_reference_case_yields_exactly_its_expected_issues(
+    case: dict[str, object],
+) -> None:
+    """An admitted entity reference gives no issue, and a refused one gives exactly its issues.
+
+    Parameters
+    ----------
+    case : dict[str, object]
+        One golden case and its expected schema outcome.
+    """
+    issues = validate("circuit_core.entity_reference.v1", json.dumps(case["input"]).encode())
+    expected_issues = cast(list[dict[str, str]], case["expected_issues"])
+    expected = tuple(SchemaIssue(**issue) for issue in expected_issues)
+    assert issues == expected
+    assert (issues == ()) is (case["expected_schema"] == "accept")
+
+
+def test_the_entity_reference_cases_admit_four_forms_and_refuse_sixteen() -> None:
+    """The golden file holds four admitted forms and one refusal per rule."""
+    outcomes = [case["expected_schema"] for case in ENTITY_CASES]
+    assert (outcomes.count("accept"), outcomes.count("refuse")) == (4, 16)
+
+
+@pytest.mark.parametrize("schema_id", [EMT_SCHEMA_ID, "circuit_core.unknown.v1"])
+def test_an_unhosted_schema_id_is_a_programming_error(schema_id: str) -> None:
+    """Validation refuses an id the repository does not host, the vendor copy included.
+
+    Parameters
+    ----------
+    schema_id : str
+        An id outside ``HOSTED_SCHEMA_IDS``.
+    """
+    with pytest.raises(ValueError, match="not hosted here"):
+        validate(schema_id, b"{}")
+
+
+def test_the_command_line_refuses_the_vendor_schema_id(tmp_path: Path) -> None:
+    """The vendor copy is a dependency, not a hosted schema, so its id is a usage error.
+
+    Parameters
+    ----------
+    tmp_path : Path
+        Holds the record file.
+    """
+    record = tmp_path / "record.json"
+    record.write_bytes(b"{}")
+    out = io.StringIO()
+    assert main([EMT_SCHEMA_ID, str(record)], stdout=out) == EXIT_USAGE
+    assert json.loads(out.getvalue()) == {"error": "unknown schema id"}
+
+
+@pytest.mark.parametrize(("max_bytes", "max_depth"), [(True, 1), (1, True)], ids=["bytes", "depth"])
+def test_a_boolean_bound_is_refused(max_bytes: int, max_depth: int) -> None:
+    """A boolean is not a bound, although Python counts it as an integer.
+
+    Parameters
+    ----------
+    max_bytes : int
+        The byte bound under test.
+    max_depth : int
+        The depth bound under test.
+    """
+    with pytest.raises(ValueError, match="only be tightened"):
+        validate(SCHEMA_ID, b"{}", max_bytes=max_bytes, max_depth=max_depth)
+
+
+@pytest.mark.parametrize(
+    "content", [b'{"$id": "urn:gotm:schema:other.v1"}', b"true"], ids=["other-id", "not-object"]
+)
+def test_a_pinned_schema_that_does_not_name_itself_is_unavailable(
+    content: bytes, tmp_path: Path
+) -> None:
+    """A table entry whose pinned bytes carry another id, or no object, cannot be used.
+
+    Parameters
+    ----------
+    content : bytes
+        The pinned bytes of the stand-in entry.
+    tmp_path : Path
+        Holds the copied root.
+    """
+    root = _copied_root(tmp_path)
+    stand_in = Path("schemas") / "stand_in.schema.json"
+    (root / stand_in).write_bytes(content)
+    table = dict(SCHEMA_TABLE)
+    table["stand_in.v1"] = PinnedSchema(
+        stand_in, hashlib.sha256(content).hexdigest(), (), vendor=True
+    )
+    with pytest.raises(SchemaUnavailableError, match="does not carry its own schema id"):
+        validate(SCHEMA_ID, b"{}", root=root, table=table)
+
+
+def test_the_command_line_stops_reading_one_byte_beyond_the_bound(tmp_path: Path) -> None:
+    """The command line reads at most one byte beyond the bound and does not wait for the end.
+
+    A writer sends one byte more than the bound through a named pipe and keeps it open; a reader
+    that waited for the end of the stream would block until the writer is released.
+
+    Parameters
+    ----------
+    tmp_path : Path
+        Holds the named pipe.
+    """
+    pipe = tmp_path / "record.json"
+    os.mkfifo(pipe)
+    release = threading.Event()
+
+    def write_and_hold() -> None:
+        """Write one byte beyond the bound, then hold the pipe open until released."""
+        with pipe.open("wb") as stream:
+            stream.write(b" " * (MAX_BYTES + 1))
+            stream.flush()
+            release.wait(60)
+
+    writer = threading.Thread(target=write_and_hold)
+    writer.start()
+    out = io.StringIO()
+    statuses: list[int] = []
+    reader = threading.Thread(
+        target=lambda: statuses.append(main([SCHEMA_ID, str(pipe)], stdout=out))
+    )
+    reader.start()
+    reader.join(30)
+    stopped_reading = not reader.is_alive()
+    release.set()
+    reader.join()
+    writer.join()
+    assert stopped_reading
+    assert statuses == [EXIT_INVALID]
+    assert json.loads(out.getvalue())["issues"] == [
+        {"keyword": "limit", "message": f"more than {MAX_BYTES} bytes", "pointer": ""}
+    ]

@@ -126,8 +126,12 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "schemas/vendor/evidence_manifest_toolkit.manifest.v1.schema.json.license",
         "tests/fixtures/circuit_core.envelope.v1.golden_cases.json",
         "tests/fixtures/circuit_core.envelope.v1.golden_cases.json.license",
-        "tests/test_envelope_schema.py",
-        "tools/envelope_schema.py",
+        "schemas/circuit_core.entity_reference.v1.schema.json",
+        "schemas/circuit_core.entity_reference.v1.schema.json.license",
+        "tests/fixtures/circuit_core.entity_reference.v1.golden_cases.json",
+        "tests/fixtures/circuit_core.entity_reference.v1.golden_cases.json.license",
+        "tests/test_core_schemas.py",
+        "tools/core_schemas.py",
     )
 )
 

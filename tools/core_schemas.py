@@ -4,28 +4,26 @@
 # © Code 2020–2026 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
-# CIRCUIT-CORE — common envelope wire schema validation
-"""Validate an envelope's bytes against the byte-hosted common envelope schema.
+# CIRCUIT-CORE — wire schema validation for the hosted schemas
+"""Validate a record's bytes against one of the schemas this repository byte-hosts.
 
-The schema is ``circuit_core.envelope.v1``, which every ``circuit_<owner>.<record>.v1`` payload embeds.
-
-The schema refers to one external resource, the source reference of the EVIDENCE-MANIFEST-TOOLKIT
-manifest schema (``#/properties/source_ref``), for every source entry, lease and predecessor. This repository installs no runtime package, so it carries one copy of the
-manifest schema, taken from the toolkit's main ``079b476``. Both files are pinned by
-SHA-256 and checked before use. The envelope schema names the EMT manifest by that schema's own
-``$id``, ``urn:gotm:schema:evidence_manifest_toolkit.manifest.v1``; the registry binds exactly that
-identifier to the pinned copy and holds nothing else, so every reference resolves offline and an
-unknown one is refused, never fetched.
+``SCHEMA_TABLE`` is the single source of the pinned schema resources: each hosted CIRCUIT-CORE schema
+and each vendor copy it may refer to, with its relative path, its SHA-256 and the ids it may ``$ref``.
+Every file is checked against its pin before use and must carry ``urn:gotm:schema:<id>`` as its
+``$id``. The offline registry holds exactly those resources under their own ``$id``, so every
+reference resolves offline and an unknown one is refused, never fetched. The vendor copy of the
+EVIDENCE-MANIFEST-TOOLKIT manifest schema is taken from the toolkit's main ``079b476``; this
+repository installs no runtime package.
 
 Every refusal is an authored, stable message located by an RFC 6901 pointer: a parse failure or
 a bound overrun is one issue at the root, and a schema failure names its keyword and its keyword
-path through the pinned schemas. That path starts at the envelope schema's root; where it meets a
+path through the pinned schemas. That path starts at the validated schema's root; where it meets a
 reference it continues at the referenced location, with no token for the reference. No interpreter
-or library text reaches the caller, and validation never raises for any input.
+or library text reaches the caller, and no input makes validation raise.
 
-A valid envelope is structurally admissible only. Whether its references resolve, its authority
-holds and its classification is right needs the owning repository's domain checks, which this module
-does not perform.
+A valid record is structurally admissible only. Whether its references resolve, its authority holds
+and its classification is right needs the owning repository's domain checks, which this module does
+not perform.
 """
 
 from __future__ import annotations
@@ -35,26 +33,67 @@ import hashlib
 import json
 import math
 import sys
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from types import MappingProxyType
 from typing import Final, NoReturn, TextIO, cast
 
 from jsonschema import Draft202012Validator, ValidationError
 from referencing import Registry
 from referencing.jsonschema import DRAFT202012, Schema
 
-SCHEMA_ID: Final = "circuit_core.envelope.v1"
-SCHEMA_SHA256: Final = "41046d447175eb7117c278f9c173350a37ef650a669a0abdb17d5c6dc2ab6ee8"
-EMT_SCHEMA_URI: Final = "urn:gotm:schema:evidence_manifest_toolkit.manifest.v1"
-EMT_SCHEMA_SHA256: Final = "06028ae6f76b8be9ef313827ed384bb9412e75b04fb33365d572c7e784282f9d"
 ROOT: Final = Path(__file__).resolve().parents[1]
-SCHEMA_RELATIVE: Final = Path("schemas") / f"{SCHEMA_ID}.schema.json"
-EMT_SCHEMA_RELATIVE: Final = (
-    Path("schemas") / "vendor" / "evidence_manifest_toolkit.manifest.v1.schema.json"
+URI_PREFIX: Final = "urn:gotm:schema:"
+EMT_SCHEMA_ID: Final = "evidence_manifest_toolkit.manifest.v1"
+
+
+@dataclass(frozen=True, slots=True)
+class PinnedSchema:
+    """One pinned schema resource in the table.
+
+    Attributes
+    ----------
+    relative : Path
+        Its path below the repository root.
+    sha256 : str
+        The lowercase hexadecimal SHA-256 of its bytes.
+    references : tuple[str, ...]
+        The schema ids its ``$ref`` targets may name.
+    vendor : bool
+        Whether it is a pinned copy of another repository's schema rather than one hosted here.
+    """
+
+    relative: Path
+    sha256: str
+    references: tuple[str, ...]
+    vendor: bool
+
+
+SCHEMA_TABLE: Final[Mapping[str, PinnedSchema]] = MappingProxyType(
+    {
+        "circuit_core.envelope.v1": PinnedSchema(
+            Path("schemas") / "circuit_core.envelope.v1.schema.json",
+            "41046d447175eb7117c278f9c173350a37ef650a669a0abdb17d5c6dc2ab6ee8",
+            (EMT_SCHEMA_ID,),
+            vendor=False,
+        ),
+        "circuit_core.entity_reference.v1": PinnedSchema(
+            Path("schemas") / "circuit_core.entity_reference.v1.schema.json",
+            "5124c46aec83d35a47322a5c8da0667b6a7da4205c46f35746b105d3dd789691",
+            (),
+            vendor=False,
+        ),
+        EMT_SCHEMA_ID: PinnedSchema(
+            Path("schemas") / "vendor" / "evidence_manifest_toolkit.manifest.v1.schema.json",
+            "06028ae6f76b8be9ef313827ed384bb9412e75b04fb33365d572c7e784282f9d",
+            (),
+            vendor=True,
+        ),
+    }
 )
-SCHEMA_PATH: Final = ROOT / SCHEMA_RELATIVE
-EMT_SCHEMA_PATH: Final = ROOT / EMT_SCHEMA_RELATIVE
+#: The schema ids this repository hosts and validates records against, in table order.
+HOSTED_SCHEMA_IDS: Final = tuple(i for i, entry in SCHEMA_TABLE.items() if not entry.vendor)
 MAX_BYTES: Final = 4_194_304
 MAX_DEPTH: Final = 64
 SAFE_INTEGER: Final = 2**53 - 1
@@ -66,12 +105,12 @@ EXIT_UNAVAILABLE: Final = 3
 
 @dataclass(frozen=True, slots=True)
 class SchemaIssue:
-    """One located reason an envelope is not admissible.
+    """One located reason a record is not admissible.
 
     Attributes
     ----------
     pointer : str
-        RFC 6901 pointer into the envelope; empty for the whole document.
+        RFC 6901 pointer into the record; empty for the whole document.
     keyword : str
         The failing JSON Schema keyword, or ``json`` and ``limit`` for refusals before validation.
     message : str
@@ -348,8 +387,8 @@ def _schema_issue(error: ValidationError) -> SchemaIssue:
     Returns
     -------
     SchemaIssue
-        Located in the envelope, naming the keyword and its location in the pinned schema;
-        a missing required member is named from the schema, never from the envelope.
+        Located in the record, naming the keyword and its location in the pinned schema;
+        a missing required member is named from the schema, never from the record.
     """
     keyword = str(error.validator)
     pointer = _pointer(error.absolute_path)
@@ -361,66 +400,111 @@ def _schema_issue(error: ValidationError) -> SchemaIssue:
     return SchemaIssue(pointer, keyword, f"does not meet {keyword} at schema {location or '/'}")
 
 
-def _validator(root: Path) -> Draft202012Validator:
-    """Build the offline validator over the two pinned schema resources.
+def _registry(root: Path, table: Mapping[str, PinnedSchema]) -> dict[str, Schema]:
+    """Load every pinned schema in the table and check that each names itself.
 
     Parameters
     ----------
     root : Path
         The repository root holding ``schemas/``.
+    table : Mapping[str, PinnedSchema]
+        The pinned schema resources.
+
+    Returns
+    -------
+    dict[str, Schema]
+        Each schema id's parsed schema.
+
+    Raises
+    ------
+    SchemaUnavailableError
+        If a pinned file is missing, altered, or carries another ``$id``.
+    """
+    schemas: dict[str, Schema] = {}
+    for schema_id, entry in table.items():
+        schema: object = json.loads(pinned_bytes(root / entry.relative, entry.sha256))
+        if not isinstance(schema, dict) or schema.get("$id") != URI_PREFIX + schema_id:
+            raise SchemaUnavailableError(f"{entry.relative.name} does not carry its own schema id")
+        schemas[schema_id] = cast(Schema, schema)
+    return schemas
+
+
+def _validator(
+    schema_id: str, root: Path, table: Mapping[str, PinnedSchema]
+) -> Draft202012Validator:
+    """Build the offline validator for one hosted schema over every pinned resource.
+
+    Parameters
+    ----------
+    schema_id : str
+        A hosted schema id.
+    root : Path
+        The repository root holding ``schemas/``.
+    table : Mapping[str, PinnedSchema]
+        The pinned schema resources.
 
     Returns
     -------
     Draft202012Validator
-        A validator whose registry holds only the envelope schema and the pinned EMT manifest copy.
+        A validator whose registry holds exactly the table's resources, each under its own ``$id``.
     """
-    envelope = json.loads(pinned_bytes(root / SCHEMA_RELATIVE, SCHEMA_SHA256))
-    emt = json.loads(pinned_bytes(root / EMT_SCHEMA_RELATIVE, EMT_SCHEMA_SHA256))
+    schemas = _registry(root, table)
     registry: Registry[Schema] = Registry().with_resources(
-        [
-            (str(envelope["$id"]), DRAFT202012.create_resource(envelope)),
-            (EMT_SCHEMA_URI, DRAFT202012.create_resource(emt)),
-        ]
+        (URI_PREFIX + i, DRAFT202012.create_resource(schema)) for i, schema in schemas.items()
     )
-    return Draft202012Validator(envelope, registry=registry)
+    return Draft202012Validator(schemas[schema_id], registry=registry)
 
 
-def validate_envelope(
+def validate(
+    schema_id: str,
     data: bytes,
     *,
     root: Path = ROOT,
+    table: Mapping[str, PinnedSchema] = SCHEMA_TABLE,
     max_bytes: int = MAX_BYTES,
     max_depth: int = MAX_DEPTH,
 ) -> tuple[SchemaIssue, ...]:
-    """Validate an envelope's exact bytes against the pinned envelope schema.
+    """Validate a record's exact bytes against one pinned hosted schema.
 
     Parameters
     ----------
+    schema_id : str
+        A schema id the table hosts, by default one of ``HOSTED_SCHEMA_IDS``.
     data : bytes
-        The envelope as UTF-8 JSON.
+        The record as UTF-8 JSON.
     root : Path
         The repository root holding the pinned ``schemas/``.
+    table : Mapping[str, PinnedSchema]
+        The pinned schema resources, by default ``SCHEMA_TABLE``.
     max_bytes : int
-        The largest envelope admitted, at most ``MAX_BYTES``.
+        The largest record admitted, at most ``MAX_BYTES``.
     max_depth : int
         The deepest nesting admitted, at most ``MAX_DEPTH``.
 
     Returns
     -------
     tuple[SchemaIssue, ...]
-        The issues sorted by pointer, keyword and message; empty when the envelope is
-        admissible.
+        The issues sorted by pointer, keyword and message; empty when the record is admissible.
 
     Raises
     ------
     ValueError
-        If a bound is not positive or loosens the default; no input raises.
+        If the schema id is not hosted here, or a bound is a boolean, not positive or loosens the
+        default; no input raises.
     SchemaUnavailableError
-        If a pinned schema is missing or altered.
+        If a pinned schema is missing, altered or misnamed.
     """
-    if not 0 < max_bytes <= MAX_BYTES or not 0 < max_depth <= MAX_DEPTH:
+    entry = table.get(schema_id)
+    if entry is None or entry.vendor:
+        raise ValueError("the schema id is not hosted here")
+    if (
+        isinstance(max_bytes, bool)
+        or isinstance(max_depth, bool)
+        or not 0 < max_bytes <= MAX_BYTES
+        or not 0 < max_depth <= MAX_DEPTH
+    ):
         raise ValueError("the bounds may only be tightened")
-    validator = _validator(root)
+    validator = _validator(schema_id, root, table)
     if len(data) > max_bytes:
         return (SchemaIssue("", "limit", f"more than {max_bytes} bytes"),)
     document = _parse(data, max_depth)
@@ -444,15 +528,16 @@ def _emit(out: TextIO, outcome: dict[str, object]) -> None:
 
 
 def main(argv: Sequence[str] | None = None, stdout: TextIO | None = None, root: Path = ROOT) -> int:
-    """Validate one envelope file and print the outcome as canonical JSON.
+    """Validate one record file against one hosted schema and print the outcome as canonical JSON.
 
     Every outcome, an error included, is one canonical JSON object in authored words. There is no
-    help option, so nothing else is ever printed.
+    help option, so nothing else is ever printed. At most one byte more than ``MAX_BYTES`` is read,
+    so a larger file is refused without being read whole.
 
     Parameters
     ----------
     argv : Sequence[str] | None
-        The arguments: the schema id and the envelope file.
+        The arguments: a hosted schema id and the record file.
     stdout : TextIO | None
         Where the outcome goes; standard output by default.
     root : Path
@@ -470,19 +555,20 @@ def main(argv: Sequence[str] | None = None, stdout: TextIO | None = None, root: 
     try:
         arguments = parser.parse_args(argv)
     except argparse.ArgumentError:
-        _emit(out, {"error": "usage: envelope_schema.py SCHEMA_ID FILE"})
+        _emit(out, {"error": "usage: core_schemas.py SCHEMA_ID FILE"})
         return EXIT_USAGE
     schema_id = cast(str, arguments.schema_id)
-    if schema_id != SCHEMA_ID:
+    if schema_id not in HOSTED_SCHEMA_IDS:
         _emit(out, {"error": "unknown schema id"})
         return EXIT_USAGE
     try:
-        data = cast(Path, arguments.file).read_bytes()
+        with cast(Path, arguments.file).open("rb") as handle:
+            data = handle.read(MAX_BYTES + 1)
     except OSError:
-        _emit(out, {"error": "the envelope file cannot be read"})
+        _emit(out, {"error": "the record file cannot be read"})
         return EXIT_USAGE
     try:
-        issues = validate_envelope(data, root=root)
+        issues = validate(schema_id, data, root=root)
     except SchemaUnavailableError as error:
         _emit(out, {"error": str(error)})
         return EXIT_UNAVAILABLE

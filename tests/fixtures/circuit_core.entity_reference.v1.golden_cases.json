@@ -1,0 +1,495 @@
+{
+  "cases": [
+    {
+      "case_id": "immutable-with-digest",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "an immutable revision with its content digest"
+    },
+    {
+      "case_id": "native-identity",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "unversioned_native_identity"
+        }
+      },
+      "rule": "an explicit unversioned native identity"
+    },
+    {
+      "case_id": "not-content-addressable",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": {
+          "reason": "not_content_addressable",
+          "state": "absent"
+        },
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "a digest stated as absent because the entity is not content-addressable"
+    },
+    {
+      "case_id": "simple-kind",
+      "expected_issues": [],
+      "expected_schema": "accept",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "tool",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "a kind without a namespace dot"
+    },
+    {
+      "case_id": "missing-namespace",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"namespace\"",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "the authority namespace is required"
+    },
+    {
+      "case_id": "missing-entity-id",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"entity_id\"",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "the entity id is required"
+    },
+    {
+      "case_id": "missing-revision",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"revision\"",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core"
+      },
+      "rule": "the revision is required"
+    },
+    {
+      "case_id": "missing-kind",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"kind\"",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "the kind is required"
+    },
+    {
+      "case_id": "missing-digest",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"digest\"",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "the digest or its absence is required"
+    },
+    {
+      "case_id": "missing-authority",
+      "expected_issues": [
+        {
+          "keyword": "required",
+          "message": "lacks \"authority_ref\"",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "the providing authority is required"
+    },
+    {
+      "case_id": "namespace-syntax",
+      "expected_issues": [
+        {
+          "keyword": "pattern",
+          "message": "does not meet pattern at schema /properties/namespace/pattern",
+          "pointer": "/namespace"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "Circuit Core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "a namespace is a lowercase token"
+    },
+    {
+      "case_id": "entity-id-syntax",
+      "expected_issues": [
+        {
+          "keyword": "pattern",
+          "message": "does not meet pattern at schema /properties/entity_id/pattern",
+          "pointer": "/entity_id"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design 7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "an entity id is opaque but has no spaces"
+    },
+    {
+      "case_id": "revision-unknown-form",
+      "expected_issues": [
+        {
+          "keyword": "oneOf",
+          "message": "does not meet oneOf at schema /properties/revision/oneOf",
+          "pointer": "/revision"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "latest"
+        }
+      },
+      "rule": "the revision form is closed"
+    },
+    {
+      "case_id": "immutable-without-value",
+      "expected_issues": [
+        {
+          "keyword": "oneOf",
+          "message": "does not meet oneOf at schema /properties/revision/oneOf",
+          "pointer": "/revision"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable"
+        }
+      },
+      "rule": "an immutable revision names its value"
+    },
+    {
+      "case_id": "native-with-value",
+      "expected_issues": [
+        {
+          "keyword": "oneOf",
+          "message": "does not meet oneOf at schema /properties/revision/oneOf",
+          "pointer": "/revision"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "unversioned_native_identity",
+          "value": "3"
+        }
+      },
+      "rule": "a native identity carries no revision value"
+    },
+    {
+      "case_id": "digest-syntax",
+      "expected_issues": [
+        {
+          "keyword": "oneOf",
+          "message": "does not meet oneOf at schema /properties/digest/oneOf",
+          "pointer": "/digest"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:ABC",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "a digest is sha256: and 64 lowercase hex digits"
+    },
+    {
+      "case_id": "digest-absence-reason",
+      "expected_issues": [
+        {
+          "keyword": "oneOf",
+          "message": "does not meet oneOf at schema /properties/digest/oneOf",
+          "pointer": "/digest"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": {
+          "reason": "unknown",
+          "state": "absent"
+        },
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "the digest absence reason is closed"
+    },
+    {
+      "case_id": "kind-syntax",
+      "expected_issues": [
+        {
+          "keyword": "pattern",
+          "message": "does not meet pattern at schema /properties/kind/pattern",
+          "pointer": "/kind"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "Design View",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "a kind is a lowercase dotted token"
+    },
+    {
+      "case_id": "authority-extra-member",
+      "expected_issues": [
+        {
+          "keyword": "additionalProperties",
+          "message": "does not meet additionalProperties at schema /properties/authority_ref/additionalProperties",
+          "pointer": "/authority_ref"
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum",
+          "url": "https://example.invalid"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "the authority reference is closed"
+    },
+    {
+      "case_id": "unknown-member",
+      "expected_issues": [
+        {
+          "keyword": "additionalProperties",
+          "message": "does not meet additionalProperties at schema /additionalProperties",
+          "pointer": ""
+        }
+      ],
+      "expected_schema": "refuse",
+      "input": {
+        "authority_ref": {
+          "entity_id": "owner",
+          "namespace": "anulum"
+        },
+        "digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+        "entity_id": "design-7",
+        "kind": "circuit_core.design_view",
+        "namespace": "circuit-core",
+        "note": "x",
+        "revision": {
+          "form": "immutable",
+          "value": "3"
+        }
+      },
+      "rule": "the reference is closed"
+    }
+  ],
+  "schema_id": "circuit_core.entity_reference.v1",
+  "source": "the circuit_core.entity_reference.v1 design"
+}

@@ -25,7 +25,6 @@
     },
     "planned_owned_schema_ids": {
       "const": [
-        "circuit_core.entity_reference.v1",
         "circuit_core.operation_request.v1",
         "circuit_core.admission_record.v1",
         "circuit_core.data_handling_profile.v1",
@@ -41,7 +40,8 @@
     },
     "qualified_owned_schema_ids": {
       "const": [
-        "circuit_core.envelope.v1"
+        "circuit_core.envelope.v1",
+        "circuit_core.entity_reference.v1"
       ]
     },
     "repository_name": {

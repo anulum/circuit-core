@@ -74,38 +74,45 @@ The dedicated metadata tests exercise a genuinely different Python interpreter a
 
 The local pre-commit configuration runs native Ruff and NumPy docstrings, format checking, strict mypy, the metadata and source-provenance commands, REUSE and strict API documentation. It also runs native Bandit on maintained tooling and Gitleaks on the actual staged source. These checks cover the named current source surfaces; they do not qualify absent project controls, hosted automation or domain results.
 
-## Common envelope wire schema
+## Hosted wire schemas
 
-`schemas/circuit_core.envelope.v1.schema.json` is the common envelope that every `circuit_<owner>.<record>.v1`
-payload embeds as its member `envelope`; its `$id` is `urn:gotm:schema:circuit_core.envelope.v1`. It refers to one
-external resource, the source reference of the EVIDENCE-MANIFEST-TOOLKIT manifest schema, by that schema's own `$id`
-(`urn:gotm:schema:evidence_manifest_toolkit.manifest.v1`), through a copy in `schemas/vendor/` taken from the
-toolkit's main `079b476`. Both files are pinned by SHA-256 in `tools/envelope_schema.py` and checked before use; the
-offline registry holds exactly those two resources, so no reference is fetched.
+`tools/core_schemas.py` holds one table, `SCHEMA_TABLE`, of every schema this repository byte-hosts and every vendor
+copy those schemas may refer to: its path, its SHA-256 and the ids its `$ref` targets may name. Each file is checked
+against its pin before use and must carry `urn:gotm:schema:<id>` as its `$id`; the offline registry holds exactly the
+table's resources under those ids, so no reference is fetched. The hosted schemas are:
 
-Validate one envelope file:
+- `circuit_core.envelope.v1`, the common envelope that every `circuit_<owner>.<record>.v1` payload embeds as its
+  member `envelope`. It refers to the source reference of the EVIDENCE-MANIFEST-TOOLKIT manifest schema, through a
+  copy in `schemas/vendor/` taken from the toolkit's main `079b476`.
+- `circuit_core.entity_reference.v1`, a reference to one entity: its authority namespace, opaque stable id,
+  immutable revision or explicit unversioned native identity, typed kind, content digest or explicit absence, and the
+  authority that provides it. It is a value that records embed, not a record, so it carries no envelope; the envelope
+  holds the same field set inline in this version.
 
-    .venv/bin/python tools/envelope_schema.py circuit_core.envelope.v1 envelope.json
+Validate one record file against one hosted schema:
 
-The command prints one canonical JSON object and exits 0 for a valid envelope, 1 for an invalid one, 2 for a usage
-error and 3 when a pinned schema is missing or altered. It has no help option. A parse failure or a bound overrun
-(4 MiB, nesting depth 64, the IEEE 754 safe integer range, binary64 numbers, lone surrogates, duplicate member
-names) is one issue at the root; a schema failure names its keyword and its keyword path through the pinned schemas.
-jsonschema's path drops the `$ref` token, so a path that meets a reference continues at the referenced location.
-No interpreter or library text reaches the caller, and no input makes the validator raise.
+    .venv/bin/python tools/core_schemas.py circuit_core.envelope.v1 envelope.json
 
-`tests/fixtures/circuit_core.envelope.v1.golden_cases.json` holds the golden witnesses: 15 admitted forms and 27
-refusals, one per rule, each with the exact issues it yields. The validator is development tooling until a runtime
-package is designed for the CIRCUIT repositories; a consumer resolves the envelope by pinned bytes, keeping a copy
-that names its digest and this repository's commit.
+The command prints one canonical JSON object and exits 0 for a valid record, 1 for an invalid one, 2 for a usage
+error (an unknown or vendor schema id included) and 3 when a pinned schema is missing, altered or misnamed. It has no
+help option, and it reads at most one byte beyond the 4 MiB bound. A parse failure or a bound overrun (4 MiB, nesting
+depth 64, the IEEE 754 safe integer range, binary64 numbers, lone surrogates, duplicate member names) is one issue at
+the root; a schema failure names its keyword and its keyword path through the pinned schemas. jsonschema's path drops
+the `$ref` token, so a path that meets a reference continues at the referenced location. No interpreter or library
+text reaches the caller, and no input makes validation raise.
 
-The creation time is checked by its pattern only: the month, day, hour, minute and second must be in range, but a
-calendar-impossible date such as 30 February is still admitted.
+Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact issues
+it yields: 15 admitted forms and 27 refusals for the envelope, 4 and 16 for the entity reference. The validator is
+development tooling until a runtime package is designed for the CIRCUIT repositories; a consumer resolves a schema by
+pinned bytes, keeping a copy that names its digest and this repository's commit.
 
-A valid envelope is structurally admissible only: whether its references resolve, its authority holds and its
+The envelope's creation time is checked by its pattern only: the month, day, hour, minute and second must be in
+range, but a calendar-impossible date such as 30 February is still admitted.
+
+A valid record is structurally admissible only: whether its references resolve, its authority holds and its
 classification is right is decided by the owning repository's domain checks.
 
-::: envelope_schema
+::: core_schemas
 
 ## Native metadata API
 
