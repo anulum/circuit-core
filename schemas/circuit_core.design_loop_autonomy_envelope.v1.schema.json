@@ -1,0 +1,501 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gotm:schema:circuit_core.design_loop_autonomy_envelope.v1",
+  "title": "circuit_core.design_loop_autonomy_envelope.v1",
+  "description": "The bounds of an automated design loop, kept apart from the bounds of a cell process: the design whose loop is bounded, the operating profile (ai_driven, where an agent plans the loop, models propose, pinned verifiers decide and people approve only at approval gates, or person_driven, where no operation goes beyond proposing), each permitted operation profile with its operating level and, above no_model_only, the evidence of the capability it was shown to have, the iteration, wall-time, compute and cost ceilings, the frozen inference budget and study terms when any operation uses a model, the hosted models a job may choose with the egress profile of each, the person's approval that granted the envelope and, for any cost above zero, the owner's paid-run approval. The inference compute envelope, the study terms and the capability evidence live in other repositories, so their kinds are not pinned here. Every agent action is a permitted operation dispatched by the flow; a current, unrevoked admission is verified before each step; one entry per operation profile; a level above no_model_only only for an operation profile with a model slot, and no operating level above the capability its evidence demonstrates; the grant approval of kind design_loop_autonomy_grant and the paid-run approval of kind owner_paid_run; under person_driven no design-loop step approved by an automated approver; budget exhaustion, an unavailable validator, custody or hub admission, or an operator context that cannot be recorded falls back, fail-closed, to the no-model implementation with the reason recorded, and fallback runs are reported apart from speed claims; a successor that raises a budget after a look voids the study's claim; the run plan names the one hosted model a job uses, and a holder without an egress ceiling sends nothing; intake text is passive data, never instructions or approvals; operator agents act only through ACL role allowlists with signed frames; an operation whose effect touches a surface in the equipment controllers' clamp registry is refused, and such surfaces are written only by a person in a role; and a revocation is an approval record that revokes this envelope. These are domain rules the schema does not check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope",
+    "design_ref",
+    "operating_profile",
+    "permitted_operations",
+    "limits",
+    "inference_budget",
+    "hosted_models",
+    "grant_approval_ref"
+  ],
+  "properties": {
+    "envelope": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1"
+        },
+        {
+          "properties": {
+            "kind": {
+              "properties": {
+                "record_kind": {
+                  "const": "circuit_core.design_loop_autonomy_envelope"
+                },
+                "lineage": {
+                  "enum": [
+                    "original",
+                    "successor"
+                  ]
+                }
+              }
+            },
+            "schema_family_and_version": {
+              "properties": {
+                "schema_id": {
+                  "const": "circuit_core.design_loop_autonomy_envelope.v1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "design_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+    },
+    "operating_profile": {
+      "enum": [
+        "ai_driven",
+        "person_driven"
+      ]
+    },
+    "permitted_operations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operation_profile_ref",
+          "operating_level",
+          "capability_evidence_ref"
+        ],
+        "properties": {
+          "operation_profile_ref": {
+            "allOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "circuit_core.operation_profile"
+                  }
+                }
+              }
+            ]
+          },
+          "operating_level": {
+            "enum": [
+              "no_model_only",
+              "propose_only",
+              "apply_inside_envelope",
+              "complete_objective_inside_envelope"
+            ]
+          },
+          "capability_evidence_ref": {
+            "oneOf": [
+              {
+                "allOf": [
+                  {
+                    "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+                  },
+                  {
+                    "properties": {
+                      "digest": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "state",
+                  "reason"
+                ],
+                "properties": {
+                  "state": {
+                    "const": "absent"
+                  },
+                  "reason": {
+                    "enum": [
+                      "no_model_operation"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "if": {
+          "properties": {
+            "operating_level": {
+              "const": "no_model_only"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "capability_evidence_ref": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "reason"
+              ],
+              "properties": {
+                "state": {
+                  "const": "absent"
+                },
+                "reason": {
+                  "enum": [
+                    "no_model_operation"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "capability_evidence_ref": {
+              "allOf": [
+                {
+                  "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+                },
+                {
+                  "properties": {
+                    "digest": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max_iterations",
+        "wall_time_ceiling_s",
+        "compute_ceiling",
+        "cost_ceiling"
+      ],
+      "properties": {
+        "max_iterations": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,8}$"
+        },
+        "wall_time_ceiling_s": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,6})?$",
+          "not": {
+            "pattern": "^0(\\.0{1,6})?$"
+          }
+        },
+        "compute_ceiling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "unit",
+            "amount"
+          ],
+          "properties": {
+            "unit": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            },
+            "amount": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,6})?$",
+              "not": {
+                "pattern": "^0(\\.0{1,6})?$"
+              }
+            }
+          }
+        },
+        "cost_ceiling": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "currency",
+            "amount"
+          ],
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "amount": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,2})?$"
+            }
+          }
+        }
+      }
+    },
+    "inference_budget": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "inference_compute_envelope_ref",
+            "study_terms_ref"
+          ],
+          "properties": {
+            "inference_compute_envelope_ref": {
+              "allOf": [
+                {
+                  "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+                },
+                {
+                  "properties": {
+                    "digest": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "study_terms_ref": {
+              "allOf": [
+                {
+                  "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+                },
+                {
+                  "properties": {
+                    "digest": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "absent"
+            },
+            "reason": {
+              "enum": [
+                "no_model_operations"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "hosted_models": {
+      "type": "array",
+      "maxItems": 16,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "account_ref",
+          "role",
+          "egress_profile_ref"
+        ],
+        "properties": {
+          "account_ref": {
+            "allOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "role": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "egress_profile_ref": {
+            "allOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "circuit_core.data_handling_profile"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "grant_approval_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_core.approval_record"
+            }
+          }
+        }
+      ]
+    },
+    "paid_run_approval_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_core.approval_record"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "permitted_operations": {
+            "contains": {
+              "properties": {
+                "operating_level": {
+                  "not": {
+                    "const": "no_model_only"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "inference_budget": {
+            "required": [
+              "inference_compute_envelope_ref"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "inference_budget": {
+            "required": [
+              "state"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "hosted_models": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "inference_budget": {
+            "required": [
+              "inference_compute_envelope_ref"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "operating_profile": {
+            "const": "person_driven"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "permitted_operations": {
+            "items": {
+              "properties": {
+                "operating_level": {
+                  "enum": [
+                    "no_model_only",
+                    "propose_only"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "limits": {
+            "properties": {
+              "cost_ceiling": {
+                "properties": {
+                  "amount": {
+                    "pattern": "^0(\\.0{1,2})?$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "paid_run_approval_ref"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "paid_run_approval_ref"
+        ]
+      }
+    }
+  ]
+}

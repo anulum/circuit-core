@@ -122,6 +122,11 @@ table's resources under those ids, so no reference is fetched. The hosted schema
   times and the batch. Only a design-loop step may be approved by an automated approver inside an autonomy
   envelope; every other kind needs a person in a role, and the owner's words need the owner role. A revocation is a
   new record naming the approval it revokes.
+- `circuit_core.design_loop_autonomy_envelope.v1`, the bounds of an automated design loop: the operating profile,
+  each permitted operation profile with its operating level and, above no_model_only, its capability evidence, the
+  iteration, wall-time, compute and cost ceilings, the frozen inference budget whenever an operation uses a model,
+  the hosted models a job may choose, the person's grant and, for any cost above zero, the owner's paid-run approval.
+  A person-driven loop goes no further than proposals.
 
 Validate one record file against one hosted schema:
 
@@ -137,7 +142,7 @@ text reaches the caller, and no input makes validation raise.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact issues
 it yields: 16 admitted forms and 31 refusals for the envelope, 4 and 16 for the entity reference, 3 and 12 for the operation
-request, 6 and 19 for the admission record, 8 and 25 for the data-handling profile, 7 and 32 for the design view, 12 and 42 for the operation profile, 9 and 27 for the approval record. The validator is
+request, 6 and 19 for the admission record, 8 and 25 for the data-handling profile, 7 and 32 for the design view, 12 and 42 for the operation profile, 9 and 27 for the approval record, 8 and 27 for the design-loop autonomy envelope. The validator is
 development tooling until a runtime package is designed for the CIRCUIT repositories; a consumer resolves a schema by
 pinned bytes, keeping a copy that names its digest and this repository's commit.
 
