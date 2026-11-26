@@ -105,6 +105,11 @@ table's resources under those ids, so no reference is fetched. The hosted schema
   redistribution and external-transfer reviews. An absent review is an unknown permission, which blocks the
   transfer; no ceiling or destination admits enclave or quarantined material. Model-output inheritance, the release
   review, the taint of foundry-derived EDA outputs and per-payload egress are domain rules outside the schema.
+- `circuit_core.design_view.v1`, one view of a design in its native form: its native bytes and format, declared
+  units, the hierarchy of instances (not leaf cells) with their ports, the correspondence maps to other views of the
+  same design, its branch (a root, a candidate naming its parent, or a mainline merged through an admitted merge),
+  and for a co-design partition view its partitions with their fixed-point formats. A view is never an envelope
+  successor; it derives only through its branch.
 
 Validate one record file against one hosted schema:
 
@@ -120,7 +125,7 @@ text reaches the caller, and no input makes validation raise.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact issues
 it yields: 16 admitted forms and 31 refusals for the envelope, 4 and 16 for the entity reference, 3 and 12 for the operation
-request, 6 and 19 for the admission record, 8 and 25 for the data-handling profile. The validator is
+request, 6 and 19 for the admission record, 8 and 25 for the data-handling profile, 7 and 32 for the design view. The validator is
 development tooling until a runtime package is designed for the CIRCUIT repositories; a consumer resolves a schema by
 pinned bytes, keeping a copy that names its digest and this repository's commit.
 

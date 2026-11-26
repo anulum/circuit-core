@@ -6,7 +6,6 @@
   "lifecycle": "public_repository",
   "owner_group": "SC-NEUROMORPHIC-COMPUTING-SYSTEMS",
   "planned_owned_schema_ids": [
-    "circuit_core.design_view.v1",
     "circuit_core.operation_profile.v1",
     "circuit_core.approval_record.v1",
     "circuit_core.design_loop_autonomy_envelope.v1",
@@ -18,7 +17,8 @@
     "circuit_core.entity_reference.v1",
     "circuit_core.operation_request.v1",
     "circuit_core.admission_record.v1",
-    "circuit_core.data_handling_profile.v1"
+    "circuit_core.data_handling_profile.v1",
+    "circuit_core.design_view.v1"
   ],
   "repository_name": "CIRCUIT-CORE",
   "tooling_python": {
