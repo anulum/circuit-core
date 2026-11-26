@@ -98,7 +98,7 @@ SCHEMA_TABLE: Final[Mapping[str, PinnedSchema]] = MappingProxyType(
         ),
         "circuit_core.data_handling_profile.v1": PinnedSchema(
             Path("schemas") / "circuit_core.data_handling_profile.v1.schema.json",
-            "5a9f988970b1a546570998ac49f7267e2cdcd2709e9ead09c6b417f7f80ce8f9",
+            "56a64a8959abdef350f92cea0ad119b4d0120e099079c5ebb167cc489d44b8e8",
             ("circuit_core.envelope.v1", "circuit_core.entity_reference.v1", EMT_SCHEMA_ID),
             vendor=False,
         ),
@@ -112,6 +112,12 @@ SCHEMA_TABLE: Final[Mapping[str, PinnedSchema]] = MappingProxyType(
             Path("schemas") / "circuit_core.operation_profile.v1.schema.json",
             "b3d01ad61194669b0c30907fe1c309b54644fcd19df7714d887488b56645fafd",
             ("circuit_core.envelope.v1", "circuit_core.entity_reference.v1", EMT_SCHEMA_ID),
+            vendor=False,
+        ),
+        "circuit_core.approval_record.v1": PinnedSchema(
+            Path("schemas") / "circuit_core.approval_record.v1.schema.json",
+            "a6b79e7ef2df047d67bffb2c1a5190baaf7f5c3908daabe83cda78f12544c1aa",
+            ("circuit_core.envelope.v1", "circuit_core.entity_reference.v1"),
             vendor=False,
         ),
         EMT_SCHEMA_ID: PinnedSchema(

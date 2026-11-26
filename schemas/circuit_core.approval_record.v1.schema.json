@@ -1,0 +1,304 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gotm:schema:circuit_core.approval_record.v1",
+  "title": "circuit_core.approval_record.v1",
+  "description": "One approval decision on the exact bytes of a subject: its approval kind, the decision (approve, reject or revoke an earlier approval), who requested it, who decided it (a person in a role, or an automated approver inside an autonomy envelope), the digest-pinned evidence summary shown to the approver, the request and decision times, and the batch it was decided in. Only a design-loop step may be approved by an automated approver; every other kind, among them every physical and legal gate, the export control classification, the autonomy grant and the owner's own words, needs a person in a role, and the owner's words need the owner role. An approval is never a successor: a revocation is a new record naming the one it revokes. A requester who is not the approver, a proposer that never approves or pins its own promotion, a person identity enrolled and key-pinned on a hub running an ACL role policy with signed frames (an approval otherwise refused at intake whatever the hub's kind says), the accepted residual that possession of a pinned key and role does not prove that a person was present, a summary classified at the highest class and compartment of its evidence and kept until its period's audit closes, a decision time not before the request, a revocation of the same kind and subject (an owner's word revoked only by the owner), and an approval kind that matches the field citing it in another record are domain rules the schema does not check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope",
+    "approval_kind",
+    "subject_ref",
+    "decision",
+    "requester_ref",
+    "approver",
+    "evidence_summary_ref",
+    "requested_at",
+    "decided_at"
+  ],
+  "properties": {
+    "envelope": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1"
+        },
+        {
+          "properties": {
+            "kind": {
+              "properties": {
+                "record_kind": {
+                  "const": "circuit_core.approval_record"
+                },
+                "lineage": {
+                  "const": "original"
+                }
+              }
+            },
+            "schema_family_and_version": {
+              "properties": {
+                "schema_id": {
+                  "const": "circuit_core.approval_record.v1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "approval_kind": {
+      "enum": [
+        "manufacturing_package_release",
+        "recipe_release",
+        "work_order_release",
+        "reconciliation_retry",
+        "material_disposition",
+        "qualification_signoff",
+        "facility_readiness",
+        "data_integration_rights",
+        "data_redistribution_rights",
+        "data_external_transfer",
+        "export_control_classification",
+        "recovery_plan_execution",
+        "resource_reservation",
+        "process_model_slot_rollback",
+        "owner_paid_run",
+        "owner_training_word",
+        "owner_pilot_launch",
+        "owner_decision",
+        "design_loop_step",
+        "design_loop_autonomy_grant"
+      ]
+    },
+    "subject_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "decision": {
+      "enum": [
+        "approve",
+        "reject",
+        "revoke"
+      ]
+    },
+    "revoked_approval_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_core.approval_record"
+            }
+          }
+        }
+      ]
+    },
+    "requester_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+    },
+    "approver": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "person_identity_ref",
+            "role",
+            "hub_policy_ref",
+            "signed_frame_ref"
+          ],
+          "properties": {
+            "mode": {
+              "const": "person_in_role"
+            },
+            "person_identity_ref": {
+              "allOf": [
+                {
+                  "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+                },
+                {
+                  "properties": {
+                    "digest": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "role": {
+              "type": "string",
+              "pattern": "^[a-z0-9_-]{1,64}/(person|owner)$"
+            },
+            "hub_policy_ref": {
+              "allOf": [
+                {
+                  "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+                },
+                {
+                  "properties": {
+                    "digest": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            "signed_frame_ref": {
+              "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mode",
+            "approver_ref",
+            "autonomy_envelope_ref"
+          ],
+          "properties": {
+            "mode": {
+              "const": "automated_approver_in_envelope"
+            },
+            "approver_ref": {
+              "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+            },
+            "autonomy_envelope_ref": {
+              "allOf": [
+                {
+                  "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+                },
+                {
+                  "properties": {
+                    "digest": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "const": "circuit_core.design_loop_autonomy_envelope"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "evidence_summary_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
+    },
+    "requested_at": {
+      "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/properties/created_at_with_quality"
+    },
+    "decided_at": {
+      "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/properties/created_at_with_quality"
+    },
+    "batch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "batch_id",
+        "batch_size"
+      ],
+      "properties": {
+        "batch_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "batch_size": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,5}$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "approver": {
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "const": "automated_approver_in_envelope"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approval_kind": {
+            "const": "design_loop_step"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "approval_kind": {
+            "enum": [
+              "owner_paid_run",
+              "owner_training_word",
+              "owner_pilot_launch",
+              "owner_decision"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "approver": {
+            "properties": {
+              "role": {
+                "pattern": "/owner$"
+              }
+            },
+            "required": [
+              "role"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "revoke"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "revoked_approval_ref"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "revoked_approval_ref"
+          ]
+        }
+      }
+    }
+  ]
+}
