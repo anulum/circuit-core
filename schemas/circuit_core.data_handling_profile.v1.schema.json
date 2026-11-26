@@ -1,0 +1,625 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gotm:schema:circuit_core.data_handling_profile.v1",
+  "title": "circuit_core.data_handling_profile.v1",
+  "description": "The declarative data-handling policy for a set of artefact classes: each class's visibility (what we may publish), role, compartments and data class, whether it may train a model, the external egress ceiling of each holder, the external destinations with their contract terms and export classification, and the reviews of integration, redistribution and external transfer rights. An absent review is an unknown permission, which blocks the transfer. A tool in the copyleft quarantine taints nothing it produces; the quarantine binds training material only. Egress means leaving our administrative boundary, so no ceiling or destination admits internal_exception or quarantined material, and a holder without a ceiling sends nothing. One class per class_id, one ceiling per holder and one destination per provider, account, region and kind are domain rules the schema does not check; so are model-output class inheritance, the release review, the taint of foundry-derived EDA outputs, per-payload egress enforcement, self-hosted CI for enclave or export-controlled material, and the person's decision on export control.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope",
+    "artefact_classes",
+    "egress_ceilings",
+    "allowed_providers_destinations",
+    "integration_rights_ref",
+    "redistribution_rights_ref",
+    "external_transfer_review_ref",
+    "retention_backup_access_ref"
+  ],
+  "properties": {
+    "envelope": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1"
+        },
+        {
+          "properties": {
+            "kind": {
+              "properties": {
+                "record_kind": {
+                  "const": "circuit_core.data_handling_profile"
+                },
+                "lineage": {
+                  "enum": [
+                    "original",
+                    "successor"
+                  ]
+                }
+              }
+            },
+            "schema_family_and_version": {
+              "properties": {
+                "schema_id": {
+                  "const": "circuit_core.data_handling_profile.v1"
+                }
+              }
+            },
+            "data_classification": {
+              "properties": {
+                "profile_ref": {
+                  "properties": {
+                    "reason": {
+                      "const": "is_a_data_handling_profile"
+                    }
+                  },
+                  "required": [
+                    "reason"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "artefact_classes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "class_id",
+          "visibility",
+          "role",
+          "compartments",
+          "data_class",
+          "training"
+        ],
+        "properties": {
+          "class_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "private",
+              "restricted"
+            ]
+          },
+          "role": {
+            "enum": [
+              "training_material",
+              "generator_template",
+              "emitted_collateral",
+              "foundry_input",
+              "tool",
+              "capture",
+              "report",
+              "model_output",
+              "eda_output"
+            ]
+          },
+          "compartments": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            }
+          },
+          "data_class": {
+            "enum": [
+              "licensed_public",
+              "pilot",
+              "internal_exception",
+              "quarantined_c"
+            ]
+          },
+          "compartment_ids": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          },
+          "co_mingling_decision_ref": {
+            "$ref": "urn:gotm:schema:evidence_manifest_toolkit.manifest.v1#/properties/source_ref"
+          },
+          "training": {
+            "enum": [
+              "admitted",
+              "not_admitted"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "compartments": {
+                  "contains": {
+                    "const": "C"
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "data_class": {
+                  "const": "quarantined_c"
+                }
+              }
+            },
+            "else": {
+              "if": {
+                "properties": {
+                  "compartments": {
+                    "contains": {
+                      "const": "D"
+                    }
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "data_class": {
+                    "const": "internal_exception"
+                  }
+                }
+              },
+              "else": {
+                "if": {
+                  "properties": {
+                    "compartments": {
+                      "contains": {
+                        "const": "A"
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "data_class": {
+                      "const": "pilot"
+                    }
+                  }
+                },
+                "else": {
+                  "properties": {
+                    "data_class": {
+                      "const": "licensed_public"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "compartments": {
+                  "contains": {
+                    "const": "D"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "compartment_ids"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "compartment_ids"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "compartment_ids"
+              ],
+              "properties": {
+                "compartment_ids": {
+                  "minItems": 2
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "co_mingling_decision_ref"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "co_mingling_decision_ref"
+                ]
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "training": {
+                  "const": "admitted"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "role": {
+                  "const": "training_material"
+                },
+                "compartments": {
+                  "not": {
+                    "contains": {
+                      "const": "C"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "visibility": {
+                  "const": "public"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "compartments": {
+                  "items": {
+                    "enum": [
+                      "A",
+                      "B"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "egress_ceilings": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "holder_ref",
+          "ceiling"
+        ],
+        "properties": {
+          "holder_ref": {
+            "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+          },
+          "ceiling": {
+            "enum": [
+              "licensed_public",
+              "pilot"
+            ]
+          }
+        }
+      }
+    },
+    "allowed_providers_destinations": {
+      "type": "array",
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "provider_ref",
+          "account_ref",
+          "region",
+          "destination_kind",
+          "contract_terms_ref",
+          "max_data_class",
+          "export_control_classification_ref"
+        ],
+        "properties": {
+          "provider_ref": {
+            "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+          },
+          "account_ref": {
+            "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+          },
+          "region": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+          },
+          "destination_kind": {
+            "enum": [
+              "hosted_model_api",
+              "cloud_fpga_eda_or_build",
+              "hosted_ci",
+              "operator_tool_endpoint",
+              "foundry_or_osat"
+            ]
+          },
+          "contract_terms_ref": {
+            "allOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "max_data_class": {
+            "enum": [
+              "licensed_public",
+              "pilot"
+            ]
+          },
+          "export_control_classification_ref": {
+            "oneOf": [
+              {
+                "allOf": [
+                  {
+                    "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+                  },
+                  {
+                    "properties": {
+                      "digest": {
+                        "type": "string"
+                      },
+                      "kind": {
+                        "const": "circuit_core.approval_record"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "state",
+                  "reason"
+                ],
+                "properties": {
+                  "state": {
+                    "const": "absent"
+                  },
+                  "reason": {
+                    "enum": [
+                      "not_classified"
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "integration_rights_ref": {
+      "oneOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+            },
+            {
+              "properties": {
+                "digest": {
+                  "type": "string"
+                },
+                "kind": {
+                  "const": "circuit_core.approval_record"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "absent"
+            },
+            "reason": {
+              "enum": [
+                "not_reviewed"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "redistribution_rights_ref": {
+      "oneOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+            },
+            {
+              "properties": {
+                "digest": {
+                  "type": "string"
+                },
+                "kind": {
+                  "const": "circuit_core.approval_record"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "absent"
+            },
+            "reason": {
+              "enum": [
+                "not_reviewed"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "external_transfer_review_ref": {
+      "oneOf": [
+        {
+          "allOf": [
+            {
+              "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+            },
+            {
+              "properties": {
+                "digest": {
+                  "type": "string"
+                },
+                "kind": {
+                  "const": "circuit_core.approval_record"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "absent"
+            },
+            "reason": {
+              "enum": [
+                "not_reviewed"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "retention_backup_access_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "artefact_classes": {
+            "contains": {
+              "properties": {
+                "visibility": {
+                  "const": "public"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "redistribution_rights_ref": {
+            "allOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "circuit_core.approval_record"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "allowed_providers_destinations": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "external_transfer_review_ref": {
+            "allOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "circuit_core.approval_record"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -138,6 +138,10 @@ PUBLIC_PATHS = REQUIRED_PATHS | frozenset(
         "schemas/circuit_core.admission_record.v1.schema.json.license",
         "tests/fixtures/circuit_core.admission_record.v1.golden_cases.json",
         "tests/fixtures/circuit_core.admission_record.v1.golden_cases.json.license",
+        "schemas/circuit_core.data_handling_profile.v1.schema.json",
+        "schemas/circuit_core.data_handling_profile.v1.schema.json.license",
+        "tests/fixtures/circuit_core.data_handling_profile.v1.golden_cases.json",
+        "tests/fixtures/circuit_core.data_handling_profile.v1.golden_cases.json.license",
         "tests/test_core_schemas.py",
         "tools/core_schemas.py",
     )

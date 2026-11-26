@@ -487,6 +487,7 @@ def test_every_hosted_schema_has_its_golden_cases() -> None:
         "circuit_core.entity_reference.v1",
         "circuit_core.operation_request.v1",
         "circuit_core.admission_record.v1",
+        "circuit_core.data_handling_profile.v1",
     )
     for schema_id in HOSTED_SCHEMA_IDS:
         golden = Path(__file__).parent / "fixtures" / f"{schema_id}.golden_cases.json"
@@ -660,3 +661,15 @@ def test_every_hosted_golden_case_yields_exactly_its_expected_issues(
     assert (issues == ()) is (case["expected_schema"] == "accept")
     if case["expected_schema"] == "refuse":
         assert case["rule"]
+
+
+def test_the_profile_classification_rules_match_the_envelope() -> None:
+    """An artefact class classifies exactly as an envelope does, so the two rule sets cannot drift."""
+    envelope = json.loads(SCHEMA_PATH.read_bytes())["properties"]["data_classification"]
+    profile = SCHEMA_TABLE["circuit_core.data_handling_profile.v1"]
+    artefact_class = json.loads((ROOT / profile.relative).read_bytes())["properties"][
+        "artefact_classes"
+    ]["items"]
+    assert artefact_class["allOf"][: len(envelope["allOf"])] == envelope["allOf"]
+    for member in ("compartments", "data_class", "compartment_ids", "co_mingling_decision_ref"):
+        assert artefact_class["properties"][member] == envelope["properties"][member]

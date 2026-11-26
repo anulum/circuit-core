@@ -98,6 +98,13 @@ table's resources under those ids, so no reference is fetched. The hosted schema
   unknown decision names it or records that none existed; a non-physical decision records that it was not a physical
   command. That the decision's class equals its request's, and which of several decisions is current, are domain
   rules.
+- `circuit_core.data_handling_profile.v1`, the declarative data-handling policy for a set of artefact classes:
+  each class's visibility (what we may publish), role, compartments and data class (classified exactly as the
+  envelope classifies), whether it may train a model, each holder's external egress ceiling, the external
+  destinations with their contract terms and per-destination export classification, and the integration,
+  redistribution and external-transfer reviews. An absent review is an unknown permission, which blocks the
+  transfer; no ceiling or destination admits enclave or quarantined material. Model-output inheritance, the release
+  review, the taint of foundry-derived EDA outputs and per-payload egress are domain rules outside the schema.
 
 Validate one record file against one hosted schema:
 
@@ -113,7 +120,7 @@ text reaches the caller, and no input makes validation raise.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact issues
 it yields: 16 admitted forms and 31 refusals for the envelope, 4 and 16 for the entity reference, 3 and 12 for the operation
-request, 6 and 19 for the admission record. The validator is
+request, 6 and 19 for the admission record, 8 and 25 for the data-handling profile. The validator is
 development tooling until a runtime package is designed for the CIRCUIT repositories; a consumer resolves a schema by
 pinned bytes, keeping a copy that names its digest and this repository's commit.
 
