@@ -110,6 +110,12 @@ table's resources under those ids, so no reference is fetched. The hosted schema
   same design, its branch (a root, a candidate naming its parent, or a mainline merged through an admitted merge),
   and for a co-design partition view its partitions with their fixed-point formats. A view is never an envelope
   successor; it derives only through its branch.
+- `circuit_core.operation_profile.v1`, the declarative capability a domain engine registers so that a flow dispatches
+  it without importing the engine: its operation kind, learning role and signoff eligibility, the implementation that
+  completes it without a model, every tool binding with its version, SPDX licence, process isolation and execution
+  environment, an optional model slot, the cancellation grace and its enclave execution for compartment-D work. Only a
+  binding under listed permissive licences, joined by AND or OR, may run in process; every other licence runs as a
+  separate process, and a licence naming NOASSERTION or NONE is refused.
 
 Validate one record file against one hosted schema:
 
@@ -125,7 +131,7 @@ text reaches the caller, and no input makes validation raise.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact issues
 it yields: 16 admitted forms and 31 refusals for the envelope, 4 and 16 for the entity reference, 3 and 12 for the operation
-request, 6 and 19 for the admission record, 8 and 25 for the data-handling profile, 7 and 32 for the design view. The validator is
+request, 6 and 19 for the admission record, 8 and 25 for the data-handling profile, 7 and 32 for the design view, 12 and 42 for the operation profile. The validator is
 development tooling until a runtime package is designed for the CIRCUIT repositories; a consumer resolves a schema by
 pinned bytes, keeping a copy that names its digest and this repository's commit.
 

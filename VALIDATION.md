@@ -12,10 +12,10 @@ CIRCUIT-CORE — repository foundation
 
 This checkout's repository foundation is under qualification. Another repository's tests or coverage do not qualify it.
 
-**Qualified here:** the common envelope schema `circuit_core.envelope.v1` the entity reference schema `circuit_core.entity_reference.v1` the operation request schema `circuit_core.operation_request.v1` the admission record schema `circuit_core.admission_record.v1` the data-handling profile schema `circuit_core.data_handling_profile.v1` and the design view schema `circuit_core.design_view.v1`. A qualified owned schema means its wire bytes are hosted, digest-pinned and pass their golden witnesses; that is structural qualification, not runtime evidence.
+**Qualified here:** the common envelope schema `circuit_core.envelope.v1` the entity reference schema `circuit_core.entity_reference.v1` the operation request schema `circuit_core.operation_request.v1` the admission record schema `circuit_core.admission_record.v1` the data-handling profile schema `circuit_core.data_handling_profile.v1` the design view schema `circuit_core.design_view.v1` and the operation profile schema `circuit_core.operation_profile.v1`. A qualified owned schema means its wire bytes are hosted, digest-pinned and pass their golden witnesses; that is structural qualification, not runtime evidence.
 
 **Not qualified here:**
-- any of the four other contract schemas;
+- any of the three other contract schemas;
 - admission, data-compartment or approval verification;
 - enclave isolation or similarity scanning;
 - any circuit solver, flow or board.

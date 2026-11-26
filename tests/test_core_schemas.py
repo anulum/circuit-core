@@ -489,6 +489,7 @@ def test_every_hosted_schema_has_its_golden_cases() -> None:
         "circuit_core.admission_record.v1",
         "circuit_core.data_handling_profile.v1",
         "circuit_core.design_view.v1",
+        "circuit_core.operation_profile.v1",
     )
     for schema_id in HOSTED_SCHEMA_IDS:
         golden = Path(__file__).parent / "fixtures" / f"{schema_id}.golden_cases.json"
@@ -674,3 +675,16 @@ def test_the_profile_classification_rules_match_the_envelope() -> None:
     assert artefact_class["allOf"][: len(envelope["allOf"])] == envelope["allOf"]
     for member in ("compartments", "data_class", "compartment_ids", "co_mingling_decision_ref"):
         assert artefact_class["properties"][member] == envelope["properties"][member]
+
+
+def test_the_model_slot_classification_rules_match_the_envelope() -> None:
+    """A model slot classifies exactly as an envelope does, and adds only the refusal of compartment C."""
+    envelope = json.loads(SCHEMA_PATH.read_bytes())["properties"]["data_classification"]
+    operation = SCHEMA_TABLE["circuit_core.operation_profile.v1"]
+    slot = json.loads((ROOT / operation.relative).read_bytes())["properties"]["model_slot"]
+    assert slot["allOf"] == [
+        *envelope["allOf"],
+        {"properties": {"compartments": {"not": {"contains": {"const": "C"}}}}},
+    ]
+    for member in ("compartments", "data_class", "compartment_ids", "co_mingling_decision_ref"):
+        assert slot["properties"][member] == envelope["properties"][member]
