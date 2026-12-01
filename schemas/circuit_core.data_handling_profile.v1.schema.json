@@ -80,7 +80,7 @@
         "properties": {
           "class_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_]{0,63}(?![\\s\\S])"
           },
           "visibility": {
             "enum": [
@@ -131,7 +131,7 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "pattern": "^sha256:[0-9a-f]{64}$"
+              "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
             }
           },
           "co_mingling_decision_ref": {
@@ -349,7 +349,7 @@
           },
           "region": {
             "type": "string",
-            "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+            "pattern": "^[a-z0-9][a-z0-9-]{0,62}(?![\\s\\S])"
           },
           "destination_kind": {
             "enum": [

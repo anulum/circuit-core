@@ -75,7 +75,7 @@
     },
     "idempotency_key": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9._~:-]{1,128}$"
+      "pattern": "^[A-Za-z0-9._~:-]{1,128}(?![\\s\\S])"
     },
     "expected_state_versions": {
       "type": "array",
@@ -94,7 +94,7 @@
           },
           "version": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9._~:-]{1,128}$"
+            "pattern": "^[A-Za-z0-9._~:-]{1,128}(?![\\s\\S])"
           }
         }
       }

@@ -81,19 +81,19 @@
       "properties": {
         "area_mm2": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
         },
         "static_power_mw": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
         },
         "dynamic_power_mw": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
         },
         "thermal_flux_w_per_cm2": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
         },
         "reserve": {
           "type": "object",
@@ -105,11 +105,11 @@
           "properties": {
             "area_mm2": {
               "type": "string",
-              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
             },
             "power_mw": {
               "type": "string",
-              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
             }
           }
         }
@@ -132,22 +132,22 @@
         "properties": {
           "domain_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "frequency_hz": {
             "type": "string",
-            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$",
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])",
             "not": {
-              "pattern": "^0(\\.0{1,9})?$"
+              "pattern": "^0(\\.0{1,9})?(?![\\s\\S])"
             }
           },
           "jitter_budget_ps": {
             "type": "string",
-            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
           },
           "source": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           }
         }
       }
@@ -170,11 +170,11 @@
         "properties": {
           "domain_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "rail_voltage_v": {
             "type": "string",
-            "pattern": "^-?(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+            "pattern": "^-?(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
           },
           "state_model": {
             "enum": [
@@ -184,7 +184,7 @@
           },
           "sequence_position": {
             "type": "string",
-            "pattern": "^[1-9][0-9]{0,3}$"
+            "pattern": "^[1-9][0-9]{0,3}(?![\\s\\S])"
           },
           "after_domain_ids": {
             "type": "array",
@@ -193,7 +193,7 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
             }
           }
         }
@@ -215,7 +215,7 @@
         "properties": {
           "domain_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "assertion": {
             "enum": [
@@ -231,7 +231,7 @@
           },
           "clock_domain_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           }
         },
         "if": {
@@ -273,19 +273,19 @@
         "properties": {
           "block_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "area_mm2": {
             "type": "string",
-            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
           },
           "static_power_mw": {
             "type": "string",
-            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
           },
           "dynamic_power_mw": {
             "type": "string",
-            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
           },
           "latency": {
             "oneOf": [
@@ -299,11 +299,11 @@
                 "properties": {
                   "latency_ceiling_cycles": {
                     "type": "string",
-                    "pattern": "^(0|[1-9][0-9]{0,8})$"
+                    "pattern": "^(0|[1-9][0-9]{0,8})(?![\\s\\S])"
                   },
                   "clock_domain_id": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
                   }
                 }
               },
@@ -316,7 +316,7 @@
                 "properties": {
                   "latency_ceiling_s": {
                     "type": "string",
-                    "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+                    "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
                   }
                 }
               }
@@ -331,7 +331,7 @@
             "properties": {
               "items_per_s": {
                 "type": "string",
-                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
               }
             }
           },
@@ -342,16 +342,16 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
             }
           },
           "power_domain_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "thermal_flux_w_per_cm2": {
             "type": "string",
-            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+            "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
           },
           "memory_self_test": {
             "type": "object",
@@ -365,19 +365,19 @@
             "properties": {
               "mbist_area_mm2": {
                 "type": "string",
-                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
               },
               "mbist_power_mw": {
                 "type": "string",
-                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
               },
               "repair_area_mm2": {
                 "type": "string",
-                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
               },
               "repair_power_mw": {
                 "type": "string",
-                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
               }
             }
           }
@@ -404,15 +404,15 @@
         "properties": {
           "obligation_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "from_block_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "to_block_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "handshake": {
             "enum": [
@@ -435,11 +435,11 @@
                 "properties": {
                   "latency_ceiling_cycles": {
                     "type": "string",
-                    "pattern": "^(0|[1-9][0-9]{0,8})$"
+                    "pattern": "^(0|[1-9][0-9]{0,8})(?![\\s\\S])"
                   },
                   "clock_domain_id": {
                     "type": "string",
-                    "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                    "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
                   }
                 }
               },
@@ -452,7 +452,7 @@
                 "properties": {
                   "latency_ceiling_s": {
                     "type": "string",
-                    "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+                    "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
                   }
                 }
               }
@@ -467,15 +467,15 @@
           },
           "power_precondition_domain_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "max_in_flight": {
             "type": "string",
-            "pattern": "^[1-9][0-9]{0,8}$"
+            "pattern": "^[1-9][0-9]{0,8}(?![\\s\\S])"
           },
           "reset_precondition_domain_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           }
         },
         "allOf": [

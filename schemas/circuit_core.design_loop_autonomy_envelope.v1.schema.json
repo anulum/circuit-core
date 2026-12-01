@@ -193,13 +193,13 @@
       "properties": {
         "max_iterations": {
           "type": "string",
-          "pattern": "^[1-9][0-9]{0,8}$"
+          "pattern": "^[1-9][0-9]{0,8}(?![\\s\\S])"
         },
         "wall_time_ceiling_s": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,6})?$",
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,6})?(?![\\s\\S])",
           "not": {
-            "pattern": "^0(\\.0{1,6})?$"
+            "pattern": "^0(\\.0{1,6})?(?![\\s\\S])"
           }
         },
         "compute_ceiling": {
@@ -212,13 +212,13 @@
           "properties": {
             "unit": {
               "type": "string",
-              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
             },
             "amount": {
               "type": "string",
-              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,6})?$",
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,6})?(?![\\s\\S])",
               "not": {
-                "pattern": "^0(\\.0{1,6})?$"
+                "pattern": "^0(\\.0{1,6})?(?![\\s\\S])"
               }
             }
           }
@@ -233,11 +233,11 @@
           "properties": {
             "currency": {
               "type": "string",
-              "pattern": "^[A-Z]{3}$"
+              "pattern": "^[A-Z]{3}(?![\\s\\S])"
             },
             "amount": {
               "type": "string",
-              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,2})?$"
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,2})?(?![\\s\\S])"
             }
           }
         }
@@ -332,7 +332,7 @@
           },
           "role": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "egress_profile_ref": {
             "allOf": [
@@ -476,7 +476,7 @@
               "cost_ceiling": {
                 "properties": {
                   "amount": {
-                    "pattern": "^0(\\.0{1,2})?$"
+                    "pattern": "^0(\\.0{1,2})?(?![\\s\\S])"
                   }
                 }
               }

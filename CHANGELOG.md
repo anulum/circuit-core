@@ -43,3 +43,7 @@ Repository foundation and validation tooling are being prepared. There is no rel
 ### Changed
 
 - The open Dependabot updates are adopted: the development lock moves mypy to 2.4.1, reuse to 6.3.0, types-jsonschema to 4.26.0.20261006, types-pyyaml to 6.0.12.20261113 and zizmor to 1.32.0 and adds ast-serialize 0.13.1; the workflows pin astral-sh/setup-uv at v10.4.0 and github/codeql-action at v4.39.5. The dependency and workflow receipts record what moved, and every pinned digest follows the changed files.
+
+### Fixed
+
+- Tightened every end-of-input anchor across all ten hosted `circuit_core.*.v1` wire schemas from `$` to `(?![\s\S])` (all 109 trailing anchors and both parenthesised `$` anchors inside `not` clauses), preventing Python regular-expression validators from admitting strings with a trailing line feed while preserving the ECMA-262 v1 contract. Re-pinned all ten hosted SHA-256 digests in `tools/core_schemas.py` and added runtime trailing LF/CR/CRLF refusal tests and a schema-AST bare-`$` anchor lint test in `tests/test_core_schemas.py`. The vendored EVIDENCE-MANIFEST-TOOLKIT manifest schema is unchanged.
