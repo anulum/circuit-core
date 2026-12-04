@@ -29,9 +29,9 @@ reuse==6.3.0
 ruff==0.16.10
 types-jsonschema==4.26.0.20261006
 types-Markdown==3.10.2.20260712
-types-PyYAML==6.0.12.20261113
+types-PyYAML==6.0.12.20261122
 uv==0.13.4
-zizmor==1.32.0
+zizmor==1.33.1
 
 # Required verified-source wheel builder for REUSE on Python 3.13.
 poetry-core==2.5.0
