@@ -44,6 +44,7 @@ Repository foundation and validation tooling are being prepared. There is no rel
 
 - The open Dependabot updates are adopted: the development lock moves mypy to 2.4.1, reuse to 6.3.0, types-jsonschema to 4.26.0.20261006, types-pyyaml to 6.0.12.20261113 and zizmor to 1.32.0 and adds ast-serialize 0.13.1; the workflows pin astral-sh/setup-uv at v10.4.0 and github/codeql-action at v4.39.5. The dependency and workflow receipts record what moved, and every pinned digest follows the changed files.
 - The open Dependabot updates are adopted: the development lock moves types-pyyaml to 6.0.12.20261122 and zizmor to 1.33.1. The dependency and workflow receipts record what moved, and every pinned digest follows the changed files.
+- The open Dependabot updates are adopted: the development lock moves filelock to 4.3.0. The move to filelock 4.3.0 fixes the open security advisories Dependabot reports for it (three medium and three low). The dependency and workflow receipts record what moved, and every pinned digest follows the changed files.
 
 ### Fixed
 
