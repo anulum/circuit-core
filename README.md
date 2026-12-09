@@ -20,6 +20,7 @@ CIRCUIT-CORE — repository foundation
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![REUSE status](https://api.reuse.software/badge/github.com/anulum/circuit-core)](https://api.reuse.software/info/github.com/anulum/circuit-core)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17577/badge)](https://www.bestpractices.dev/projects/17577)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24983224.svg)](https://doi.org/10.5281/zenodo.24983224)
 
 Circuit Core is being built as the domain-free contract, admission, data-handling and approval kernel imported by every other circuit platform repository. It defines how entities, design views, operation profiles, execution requests, admission decisions, data compartments, autonomy envelopes, person-in-role approvals and hierarchical chip budgets are represented and checked. This checkout contains repository validation tooling and documentation only. Full foundation qualification is in progress. There is no installed contract-kernel package, admission runner, approval verifier or qualified record schema.
 
@@ -95,7 +96,7 @@ Every future domain artefact will carry the platform's common provenance envelop
 Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
 
 **Not claimed:**
-- a hosted service, released package or DOI;
+- a hosted service or released package;
 - a performed simulation, hardware measurement or sign-off verdict.
 
 ## Licence
