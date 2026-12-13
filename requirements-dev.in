@@ -11,25 +11,25 @@
 # licensing, dependency security and source inventories. No domain dependencies.
 bandit==1.9.4
 coverage==7.18.0
-cyclonedx-bom==7.5.0
+cyclonedx-bom==9.0.2
 jsonschema==4.26.0
 markdown==3.11.4
 mkdocs==1.6.1
 mkdocs-material==9.8.2
-mkdocstrings-python==2.0.9
+mkdocstrings-python==2.0.11
 mypy==2.4.1
-packaging==26.3
+packaging==26.4
 pip-audit==2.10.1
 pre-commit==4.6.2
 pytest==9.2.0
 pytest-cov==7.1.0
-PyYAML==6.0.3
+PyYAML==6.0.4
 referencing==0.37.0
 reuse==6.3.0
 ruff==0.16.10
 types-jsonschema==4.26.0.20261006
 types-Markdown==3.10.2.20260712
-types-PyYAML==6.0.12.20261122
+types-PyYAML==6.0.12.20261206
 uv==0.13.4
 zizmor==1.33.1
 

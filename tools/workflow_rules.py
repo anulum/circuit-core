@@ -12,7 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
-PROVENANCE_SHA256 = "85fabe2ee96836f0ab36700ca897ac867546f825f4f30caa9dff4dee616af910"
+PROVENANCE_SHA256 = "fcdcb3ab789fe40127b01d3a34b55c564fdac6f7be585fc826388083b3b2d9d6"
 ROLES = {
     "ci.yml": "correctness",
     "pre-commit.yml": "hook-parity",
@@ -24,8 +24,8 @@ ROLES = {
 }
 CHECKOUT = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"
 SETUP_UV = "astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951"
-CODEQL_INIT = "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934"
-CODEQL_ANALYZE = "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934"
+CODEQL_INIT = "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3"
+CODEQL_ANALYZE = "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3"
 UPLOAD_PAGES = "actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9"
 DEPLOY_PAGES = "actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346"
 PAGES_JOB: dict[str, object] = {
@@ -80,8 +80,8 @@ APPROVED_OPERATIONS: dict[str, list[tuple[str, str]]] = {
             "run",
             "mkdir -p .tool-cache/codeql\ncurl --fail --location --proto '=https' --tlsv1.2 --max-time 300 --output .tool-cache/codeql/bundle.tar.gz https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.2/codeql-bundle-linux64.tar.gz\nsha256sum --check --strict <<'CHECKSUM'\nf002864be6dd8d5d7bdb123aaf7291ec8e291012bd9f70b6d2362f730db52aeb  .tool-cache/codeql/bundle.tar.gz\nCHECKSUM\ntest \"$(wc -c < .tool-cache/codeql/bundle.tar.gz)\" -eq 692996129",
         ),
-        ("uses", "github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934"),
-        ("uses", "github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934"),
+        ("uses", "github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3"),
+        ("uses", "github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3"),
     ],
     "docs.yml": [*BASE_OPERATIONS, ("run", "make docs"), ("uses", UPLOAD_PAGES)],
     "pre-commit.yml": [*BASE_OPERATIONS, ("run", "make native-tools"), ("run", "make hook-check")],
