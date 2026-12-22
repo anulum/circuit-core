@@ -80,3 +80,5 @@ Repository foundation and validation tooling are being prepared. There is no rel
 ### Fixed
 
 - Tightened every end-of-input anchor across all ten hosted `circuit_core.*.v1` wire schemas from `$` to `(?![\s\S])` (all 109 trailing anchors and both parenthesised `$` anchors inside `not` clauses), preventing Python regular-expression validators from admitting strings with a trailing line feed while preserving the ECMA-262 v1 contract. Re-pinned all ten hosted SHA-256 digests in `tools/core_schemas.py` and added runtime trailing LF/CR/CRLF refusal tests and a schema-AST bare-`$` anchor lint test in `tests/test_core_schemas.py`. The vendored EVIDENCE-MANIFEST-TOOLKIT manifest schema is unchanged.
+
+<!-- releases -->

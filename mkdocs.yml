@@ -7,6 +7,7 @@
 # CIRCUIT-CORE — repository identity and validation foundation
 
 site_name: Circuit Core
+site_url: https://anulum.github.io/circuit-core/
 site_description: Architecture and repository foundation for domain-free circuit contracts, admission, data handling and approval governance
 strict: true
 copyright: Concepts © 1996–2026 and code © 2020–2026 Miroslav Šotek · AGPL-3.0-or-later, commercial licence available
@@ -15,6 +16,7 @@ exclude_docs: |
   /internal/
 theme:
   name: material
+  font: false
   logo: assets/anulum_logo.png
   favicon: assets/anulum_logo.png
 hooks:
