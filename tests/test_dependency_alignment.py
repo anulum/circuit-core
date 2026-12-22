@@ -169,7 +169,7 @@ def test_source_receipt_matches_actual_metadata_and_each_package_lock_block() ->
         for line in (SOURCE / "requirements-dev.in").read_text().splitlines()
         if line and not line.startswith("#")
     }
-    assert len(direct) == 25
+    assert len(direct) == 31
     lock = (SOURCE / "requirements-dev.txt").read_text()
     blocks: dict[str, str] = {}
     current = ""
