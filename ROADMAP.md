@@ -13,6 +13,7 @@ CIRCUIT-CORE — repository foundation
 ## Current foundation
 
 **Being qualified:**
+
 - repository identity and legal texts;
 - architecture and governance;
 - native documentation;
@@ -29,12 +30,14 @@ CIRCUIT-CORE — repository foundation
 5. **Provider-manifest registration checks** for downstream circuit repositories without importing their domain code.
 
 **Enrolled with every implementation change:**
+
 - strict native typing and linting;
 - native documentation;
 - meaningful statement and branch coverage;
 - affected boundary tests and benchmarks.
 
 **Requires its own evidence and explicit approval:**
+
 - remote licence-server exceptions inside confidential enclaves;
 - downward data-classification releases;
 - post-pilot approval-audit activation;

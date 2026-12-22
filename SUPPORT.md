@@ -10,7 +10,7 @@ CIRCUIT-CORE — repository foundation
 
 # Support
 
-For questions about project scope, licensing or contributions, contact Miroslav Šotek, ANULUM, at protoscience@anulum.li.
+For questions about project scope, licensing or contributions, contact Miroslav Šotek, ANULUM, at <protoscience@anulum.li>.
 
 The repository foundation is under construction. There is no released package, admission service, installation support commitment or qualified record schema. Do not rely on planned records for an admission, approval or release decision.
 

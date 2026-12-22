@@ -11,7 +11,7 @@ CIRCUIT-CORE — compliance statement
 
 # Compliance statement
 
-**Repository:** Circuit Core (https://github.com/anulum/circuit-core). **Written:** 2026-12-08, by hand from measured facts, as the rights holder decided on
+**Repository:** Circuit Core (<https://github.com/anulum/circuit-core>). **Written:** 2026-12-08, by hand from measured facts, as the rights holder decided on
 2026-12-06 (decision record sha256:6c2bcf36491ad424836860706d2c30f301b1649e7bbd8d1c423e87b103527cf0); it will be replaced by a generated statement. **Applies to:** the revision of the repository that contains
 this file.
 

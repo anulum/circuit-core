@@ -23,6 +23,7 @@ Foundation qualification is in progress.
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:
+
 - design views and hierarchy specifications;
 - operation requests and profile descriptors;
 - data-handling profiles and release requests;
@@ -30,6 +31,7 @@ Foundation qualification is in progress.
 - system budget specifications.
 
 They grant no authority to:
+
 - execute an external EDA or laboratory tool;
 - grant a person-in-role approval or waive a gate;
 - downgrade a confidentiality compartment or export data;

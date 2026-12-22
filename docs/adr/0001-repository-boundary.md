@@ -17,6 +17,7 @@ Seventeen circuit design, specialist, laboratory, manufacturing and workbench re
 ## Decision
 
 **What Circuit Core owns:**
+
 - common record envelope;
 - entity reference;
 - operation request and admission record;
@@ -48,6 +49,7 @@ Seventeen circuit design, specialist, laboratory, manufacturing and workbench re
 **What it cannot qualify:** unimplemented schemas, solvers, hardware or sign-off verdicts.
 
 **Architectural consequences:**
+
 - every circuit repository imports one small, acyclic, solver-free contract kernel;
 - every operation profile carries a deterministic no-model path and explicit separate-process isolation for copyleft tools;
 - confidentiality compartments, air-gapped enclaves and enrolled person-in-role approvals follow one uniform rule set before any domain code runs.

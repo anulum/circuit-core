@@ -31,6 +31,7 @@ Circuit Core is part of the **SC Neuromorphic Computing Systems** group (SC-NEUR
 </p>
 
 **What does not exist yet:**
+
 - an admission, envelope or approval validator package;
 - a registered runtime record schema;
 - a provider manifest registry or approval summary store.
@@ -68,6 +69,7 @@ Circuit Core is part of the **SC Neuromorphic Computing Systems** group (SC-NEUR
 **Capability registration and handoffs:** Hosts the provider-manifest protocol that domain and specialist circuit repositories register against, and exposes the bridge target that SC-NC Bridges registers with.
 
 **Explicit non-claims and operating boundaries:**
+
 - It contains no circuit simulator, synthesis tool, layout engine, design-space explorer, process design kit, workflow dispatcher, manufacturing execution logic, legal classifier or model trainer.
 - Its system architecture and budget specification is solver-free: domain verifiers compute physical figures, never Circuit Core.
 - Every operation profile declares a deterministic no-model execution path so the entire platform is complete without machine-learning models.
@@ -76,6 +78,7 @@ Circuit Core is part of the **SC Neuromorphic Computing Systems** group (SC-NEUR
 ## Current tooling
 
 Repository controls inspect:
+
 - metadata and source attribution;
 - workflows and dependency alignment;
 - native documentation and repository inventory;
@@ -96,6 +99,7 @@ Every future domain artefact will carry the platform's common provenance envelop
 Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
 
 **Not claimed:**
+
 - a hosted service or released package;
 - a performed simulation, hardware measurement or sign-off verdict.
 
@@ -129,6 +133,7 @@ Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is a
 </p>
 
 ## Text and data mining reservation
+
 The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
 works in this repository for text and data mining, including the collection of
 this content for, and its use in, training, fine-tuning or evaluating machine

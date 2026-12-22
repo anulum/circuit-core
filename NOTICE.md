@@ -12,7 +12,7 @@ CIRCUIT-CORE — repository foundation
 
 Circuit Core is maintained by ANULUM. Concepts © 1996–2026 Miroslav Šotek; code © 2020–2026 Miroslav Šotek. ORCID: 0009-0009-3560-0851.
 
-Source is licensed under [AGPL-3.0-or-later](LICENSE). Commercial licensing is available through protoscience@anulum.li. Standard licence texts retain their original authorship.
+Source is licensed under [AGPL-3.0-or-later](LICENSE). Commercial licensing is available through <protoscience@anulum.li>. Standard licence texts retain their original authorship.
 
 The ANULUM and Fortis Studio branding assets retain their original attribution. External frameworks, tools, provider manifests, referenced standards and future development distributions retain their own licences. A source licence does not grant rights to customer designs, confidential compartment contents, approval evidence summaries, signatures, credentials or trademarks beyond their stated terms.
 

@@ -2,10 +2,10 @@
   "format": "circuit-core.development-dependency-provenance.v1",
   "graph_validation": {
     "all_active_constraints_satisfied": true,
-    "direct_count": 25,
-    "installed_count": 104,
-    "method": "Own current installed METADATA: independent packaging requirement/marker evaluation, fixed-point active-extra closure and all edge/version checks from the 25 direct inputs.",
-    "reachable_count": 104
+    "direct_count": 30,
+    "installed_count": 109,
+    "method": "Own current installed METADATA: independent packaging requirement/marker evaluation, fixed-point active-extra closure and all edge/version checks from the 30 direct inputs.",
+    "reachable_count": 109
   },
   "packages": [
     {
@@ -443,6 +443,37 @@
       },
       "source_metadata_observation_sha256": "43fb351344384a44c2b7d7fff1c63496b89ac830aea714301525c1f3718addd1",
       "version": "0.4.6"
+    },
+    {
+      "active_dependencies": [],
+      "active_extras": [],
+      "installed_metadata_path": "conventional_pre_commit-4.5.0.dist-info/METADATA",
+      "installed_metadata_sha256": "c1ba7eb8671e5b066f9c78bb9bd0b7eb2c35cb849742c5224fcd8643f5d1540b",
+      "licence_classifiers": [],
+      "licence_expression": null,
+      "licence_label": "Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"[]\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright [yyyy] [name of copyright owner]\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n",
+      "name": "conventional-pre-commit",
+      "purpose": "Required by the selected active development graph.",
+      "requires_dist": [
+        "black; extra == \"dev\"",
+        "build; extra == \"dev\"",
+        "coverage; extra == \"dev\"",
+        "flake8; extra == \"dev\"",
+        "pre-commit; extra == \"dev\"",
+        "pytest; extra == \"dev\"",
+        "setuptools_scm; extra == \"dev\""
+      ],
+      "requires_python": ">=3.8",
+      "role": "direct",
+      "source_artifact": {
+        "bytes": 16904,
+        "filename": "conventional_pre_commit-4.5.0-py3-none-any.whl",
+        "kind": "bdist_wheel",
+        "sha256": "f4696da7be7998dff6b7fe33a7ff4d2e87fed18bd77967e26346628d99ed8f29",
+        "url": "https://files.pythonhosted.org/packages/ed/db/c2cd84922c53f220249a50507bd134f13a4aa34465d21277c1e669f26c70/conventional_pre_commit-4.5.0-py3-none-any.whl"
+      },
+      "source_metadata_observation_sha256": "c2f5bae346059982ca78089aac7e854015a12e998ecf77ed26e56b15a5f1c816",
+      "version": "4.5.0"
     },
     {
       "active_dependencies": [],
@@ -1656,7 +1687,7 @@
         {
           "requirement": "pygments>=2.20.0",
           "selected_name": "pygments",
-          "selected_version": "2.21.0"
+          "selected_version": "2.21.1"
         },
         {
           "requirement": "pymdown-extensions>=11.0.1",
@@ -2455,8 +2486,8 @@
     {
       "active_dependencies": [],
       "active_extras": [],
-      "installed_metadata_path": "pygments-2.21.0.dist-info/METADATA",
-      "installed_metadata_sha256": "1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43",
+      "installed_metadata_path": "pygments-2.21.1.dist-info/METADATA",
+      "installed_metadata_sha256": "8246351f9f81c8f9e122e8e253d87f5710533b442d3f24e22d06ab2aacc230f7",
       "licence_classifiers": [],
       "licence_expression": "BSD-2-Clause",
       "licence_label": null,
@@ -2468,14 +2499,14 @@
       "requires_python": ">=3.9",
       "role": "transitive",
       "source_artifact": {
-        "bytes": 1250147,
-        "filename": "pygments-2.21.0-py3-none-any.whl",
+        "bytes": 1256096,
+        "filename": "pygments-2.21.1-py3-none-any.whl",
         "kind": "bdist_wheel",
-        "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
-        "url": "https://files.pythonhosted.org/packages/71/46/17f022dd3e953bf20a04a028a21ec746d942f8d2af30fa0f124fa0e6a684/pygments-2.21.0-py3-none-any.whl"
+        "sha256": "25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6",
+        "url": "https://files.pythonhosted.org/packages/1e/69/7571ad1e4f4bc84a53d917d18e4cf0b75c2c71b2ee5baeb44637a91c47f6/pygments-2.21.1-py3-none-any.whl"
       },
-      "source_metadata_observation_sha256": "330104a10adc8a587e3f98f4e207557125ca0c1d489e129334da5acb2b813a03",
-      "version": "2.21.0"
+      "source_metadata_observation_sha256": "e53ef5c920dbe1aaffac800d6c698884ca10e5e9a775c23e5c0a00e8810a7a9c",
+      "version": "2.21.1"
     },
     {
       "active_dependencies": [
@@ -2563,7 +2594,7 @@
         {
           "requirement": "pygments>=2.15",
           "selected_name": "pygments",
-          "selected_version": "2.21.0"
+          "selected_version": "2.21.1"
         }
       ],
       "active_extras": [],
@@ -3142,7 +3173,7 @@
         {
           "requirement": "pygments (>=2.13.0,<3.0.0)",
           "selected_name": "pygments",
-          "selected_version": "2.21.0"
+          "selected_version": "2.21.1"
         }
       ],
       "active_extras": [],
@@ -3221,6 +3252,31 @@
     {
       "active_dependencies": [],
       "active_extras": [],
+      "installed_metadata_path": "rumdl-0.4.3.dist-info/METADATA",
+      "installed_metadata_sha256": "e62e1383f5b105a214625c296bc866154cb7ea7823e12f571a275a2b0d0aacfd",
+      "licence_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licence_expression": null,
+      "licence_label": null,
+      "name": "rumdl",
+      "purpose": "Required by the selected active development graph.",
+      "requires_dist": [],
+      "requires_python": ">=3.9",
+      "role": "direct",
+      "source_artifact": {
+        "bytes": 10426552,
+        "filename": "rumdl-0.4.3-py3-none-manylinux_2_28_x86_64.whl",
+        "kind": "bdist_wheel",
+        "sha256": "7360c0bc8b23ff0a20441c4aff90f72c54292ce7cad11cddd64f123b3fde80a7",
+        "url": "https://files.pythonhosted.org/packages/8e/24/3a595b4ccc2f02e4da5d23ae86b4cc1329fde747c268b2934f57c39327ac/rumdl-0.4.3-py3-none-manylinux_2_28_x86_64.whl"
+      },
+      "source_metadata_observation_sha256": "92d03ad1cfb2fd20149eed29943ab6fe50804e7d3cb7c69ca8810ba9f75cb1a5",
+      "version": "0.4.3"
+    },
+    {
+      "active_dependencies": [],
+      "active_extras": [],
       "installed_metadata_path": "six-1.17.0.dist-info/METADATA",
       "installed_metadata_sha256": "562042078c2752549f6d8a7c86dbc5dd708088a7be6d80672ec7b07100b72468",
       "licence_classifiers": [
@@ -3290,6 +3346,31 @@
       },
       "source_metadata_observation_sha256": "14cf6cfc370a15cb407e3939acc873f41d424a5b32ced22b51ee3bc6eb192dd8",
       "version": "5.10.0"
+    },
+    {
+      "active_dependencies": [],
+      "active_extras": [],
+      "installed_metadata_path": "taplo-0.9.3.dist-info/METADATA",
+      "installed_metadata_sha256": "c9b24626dab9e640b4139466db2314e2c57cccd488cc782de0b94eba47ad61c0",
+      "licence_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "licence_expression": null,
+      "licence_label": "MIT",
+      "name": "taplo",
+      "purpose": "Required by the selected active development graph.",
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "role": "direct",
+      "source_artifact": {
+        "bytes": 4468935,
+        "filename": "taplo-0.9.3-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "kind": "bdist_wheel",
+        "sha256": "33f12648f273478d7330cb3529c82f48f388501e1122e0bea78bce5ff5972b8b",
+        "url": "https://files.pythonhosted.org/packages/ef/cc/656aed22a59cf4c50dcaaa66aaa570d4a1412acdd8ea429120a6bb00f336/taplo-0.9.3-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+      },
+      "source_metadata_observation_sha256": "ce034823b96b090b1eaf2f17d67d55d8a69a8b121537a2f32209a8bb3bc155eb",
+      "version": "0.9.3"
     },
     {
       "active_dependencies": [],
@@ -3461,6 +3542,32 @@
       },
       "source_metadata_observation_sha256": "2140da00d62dde967f52d0be0ae28444f1d6a3fe603f52c83c23988c32122d5a",
       "version": "4.16.0"
+    },
+    {
+      "active_dependencies": [],
+      "active_extras": [],
+      "installed_metadata_path": "typos-1.53.0.dist-info/METADATA",
+      "installed_metadata_sha256": "59bb507b2071bc2882ebc4ffcd51963831348fed2f8968835b8395e4a4f37eef",
+      "licence_classifiers": [
+        "License :: OSI Approved :: MIT License",
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "licence_expression": null,
+      "licence_label": "MIT OR Apache-2.0",
+      "name": "typos",
+      "purpose": "Required by the selected active development graph.",
+      "requires_dist": [],
+      "requires_python": ">=3.8",
+      "role": "direct",
+      "source_artifact": {
+        "bytes": 7942061,
+        "filename": "typos-1.53.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+        "kind": "bdist_wheel",
+        "sha256": "c4bb011a3f73e7dcea6d5a8e753e5922219ac965df8a92973689c7c5644dcd74",
+        "url": "https://files.pythonhosted.org/packages/a2/09/e7ce75dd072b8a7ac02d26752c0faea19451a8c881e6aa23c23ade950b8f/typos-1.53.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+      },
+      "source_metadata_observation_sha256": "011e67e3627447dda0a4e70cc85b266eae4199697aeff1a609e6b46f4d08cf08",
+      "version": "1.53.0"
     },
     {
       "active_dependencies": [],
@@ -3690,6 +3797,49 @@
       "version": "25.10.0"
     },
     {
+      "active_dependencies": [
+        {
+          "requirement": "pathspec>=1.0.0",
+          "selected_name": "pathspec",
+          "selected_version": "1.1.1"
+        },
+        {
+          "requirement": "pyyaml",
+          "selected_name": "pyyaml",
+          "selected_version": "6.0.5"
+        }
+      ],
+      "active_extras": [],
+      "installed_metadata_path": "yamllint-1.38.0.dist-info/METADATA",
+      "installed_metadata_sha256": "f13f5614251abcf75c30beb59c5104ae137b50acc026f8e59ccbd3550ace7a9e",
+      "licence_classifiers": [],
+      "licence_expression": "GPL-3.0-or-later",
+      "licence_label": null,
+      "name": "yamllint",
+      "purpose": "Required by the selected active development graph.",
+      "requires_dist": [
+        "pathspec>=1.0.0",
+        "pyyaml",
+        "doc8; extra == \"dev\"",
+        "flake8; extra == \"dev\"",
+        "flake8-import-order; extra == \"dev\"",
+        "rstcheck[sphinx]; extra == \"dev\"",
+        "ruff; extra == \"dev\"",
+        "sphinx; extra == \"dev\""
+      ],
+      "requires_python": ">=3.10",
+      "role": "direct",
+      "source_artifact": {
+        "bytes": 68940,
+        "filename": "yamllint-1.38.0-py3-none-any.whl",
+        "kind": "bdist_wheel",
+        "sha256": "fc394a5b3be980a4062607b8fdddc0843f4fa394152b6da21722f5d59013c220",
+        "url": "https://files.pythonhosted.org/packages/05/92/aed08e68de6e6a3d7c2328ce7388072cd6affc26e2917197430b646aed02/yamllint-1.38.0-py3-none-any.whl"
+      },
+      "source_metadata_observation_sha256": "91bf3dae3f038b104b9949ad820027bdb38129c93459440b10d871871fafd367",
+      "version": "1.38.0"
+    },
+    {
       "active_dependencies": [],
       "active_extras": [],
       "installed_metadata_path": "zizmor-1.33.1.dist-info/METADATA",
@@ -3747,12 +3897,12 @@
       ".github/workflows/sbom.yml": "42d611fa2c2b507be9f9ff525089038dc8cd9b073e76e7ee54d283444062c5d6",
       ".github/workflows/scorecard.yml": "71cd4a2a38fe7a34cd25141c3cd307551c510c2c6a8c7796cf82e49874c8bf49",
       ".github/workflows/security-audit.yml": "bf51c280f31d747b334aef105b3a0071fb258d9aa9c2c399abf324db949789ef",
-      ".pre-commit-config.yaml": "e43d3790d3dde63dc0f18e1d422756c7d296cfd9349a4a9553f7ee460baf99d1",
-      "Makefile": "e115e4918bd554353316313e4cb5a9a8ec0037c41a239c4f2ebb9424166389b2",
-      "native-tool-provenance.json": "9fe9f668a38b00008010f13c2b6cf246d96df39483a8b4e8a705021fedc7f0ab",
-      "pyproject.toml": "342604efa5564f5f46a848d1b1300de55e1aacb6ca227a33bdad615db7947860",
-      "requirements-dev.in": "34b8269edab6211ba20362db853ca14ec2927d73701b8e6f941d98aafd25a447",
-      "requirements-dev.txt": "735d9754ada090f047803f7142e576f952e8df6db61d2d6b4218f07648efa937",
+      ".pre-commit-config.yaml": "724d56ebf751fc4f403854102944fc0a43754f9a72aabf2442a27cfb11dcf3dd",
+      "Makefile": "eb9b9fe3b97bbf4a0464db20a69a0636f5156dbf84d05f17a328f6ccf1b65a7f",
+      "native-tool-provenance.json": "58d20ed51b1c1b2dccf40686315f6751ca3cea573944957c6edfcc82443d8c63",
+      "pyproject.toml": "e910423bff9dd4734595d8a23df8c24f774c3e8c2119c68a5ef6e239b91371b7",
+      "requirements-dev.in": "264a48c50d909c6b8cf62a2f2a1be28c9e119dc8adc46faba79b1736e04d7dc8",
+      "requirements-dev.txt": "947f910b88443a721649b5b446aaac6766af11cefcf257d9bf9529b8717e5e87",
       "requirements-rejection.in": "3b617bf9c50c4b91546dc66cc5e9531dc6c19b4c6d1e75c1f63b541217dfcf11",
       "requirements-rejection.txt": "d33d188e2846bdc1d3d014b3a5160be88c346efbcfceac7a5e90e24a3b2988e2",
       "workflow-provenance.json": "e30afd48eb992074b50c04ca4c46bfef2e3bd1e709243694470f68839c3e97e0"
@@ -3834,7 +3984,7 @@
       "pip_api-0.0.35.dist-info/METADATA": "9884da12db9dd1e7d25e1618528bf5e5518ab7e3114698a57c362e3a4c9c6395",
       "types_pyyaml-6.0.12.20261220.dist-info/METADATA": "0a9f56b395ce978c8514886683483d38cc7450c2bc2731ca47d98751dfc49c52",
       "paginate-0.5.7.dist-info/METADATA": "21784fac19d5d5587e535345af5c02f093a6b1cd406666498607fab69440233c",
-      "pygments-2.21.0.dist-info/METADATA": "1dde075570136774c706bf0009183a793fe0ee262e4a5590cc6eff8453eedd43",
+      "pygments-2.21.1.dist-info/METADATA": "8246351f9f81c8f9e122e8e253d87f5710533b442d3f24e22d06ab2aacc230f7",
       "markupsafe-3.0.4.dist-info/METADATA": "66767d76388ece15d49d50dafb655891ef5d868715e7128e7f7d737a70b353c4",
       "rfc3339_validator-0.1.4.dist-info/METADATA": "ac4dc2cdea6a8b61c16babbf35c0e9fa6e22e45f1c0338e66e089108dde872d2",
       "pathspec-1.1.1.dist-info/METADATA": "68de3f158b6592f086e78754c962092f32a761944ab66a660c0d62ad79c4b69b",
@@ -3861,7 +4011,12 @@
       "pip-26.3.1.dist-info/METADATA": "7cfe8627ed0649dc275e12fcfecd0fa3e8c2f30c80008b5b6f92827bf41115d6",
       "zizmor-1.33.1.dist-info/METADATA": "9349bbb12cafbe40cf642e56d21eb1dee420f817be9e165d952653c0aefea31a",
       "execnet-2.1.2.dist-info/METADATA": "7343015d62b2eaa1841ec06a7c7c132aeb482921f73ab6e0fd18331495684c61",
-      "ast_serialize-0.13.1.dist-info/METADATA": "f6005532f49c7c552572bfab83625c00b7d6fb886067d416da0601c28111acf7"
+      "ast_serialize-0.13.1.dist-info/METADATA": "f6005532f49c7c552572bfab83625c00b7d6fb886067d416da0601c28111acf7",
+      "conventional_pre_commit-4.5.0.dist-info/METADATA": "c1ba7eb8671e5b066f9c78bb9bd0b7eb2c35cb849742c5224fcd8643f5d1540b",
+      "rumdl-0.4.3.dist-info/METADATA": "e62e1383f5b105a214625c296bc866154cb7ea7823e12f571a275a2b0d0aacfd",
+      "taplo-0.9.3.dist-info/METADATA": "c9b24626dab9e640b4139466db2314e2c57cccd488cc782de0b94eba47ad61c0",
+      "typos-1.53.0.dist-info/METADATA": "59bb507b2071bc2882ebc4ffcd51963831348fed2f8968835b8395e4a4f37eef",
+      "yamllint-1.38.0.dist-info/METADATA": "f13f5614251abcf75c30beb59c5104ae137b50acc026f8e59ccbd3550ace7a9e"
     }
   },
   "source_observation": "Official source-artifact identities retained from the selected graph; every artifact hash occurs in the actual development lock."
