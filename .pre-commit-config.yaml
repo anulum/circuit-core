@@ -101,7 +101,7 @@ repos:
         types: [markdown]
       - id: prose
         name: House style of the prose
-        entry: .tool-cache/native/bin/vale --config .vale.ini --no-wrap
+        entry: .tool-cache/native/bin/vale --config .vale.ini --no-wrap --no-skip
         language: system
         types: [markdown]
       - id: yaml

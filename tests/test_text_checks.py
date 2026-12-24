@@ -20,6 +20,24 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def command(name: str) -> list[str]:
+    """Return the configured command of a hook.
+
+    Parameters
+    ----------
+    name : str
+        Hook identifier in the commit configuration.
+
+    Returns
+    -------
+    list of str
+        Program and arguments, without the files.
+    """
+    configuration = yaml.safe_load((ROOT / ".pre-commit-config.yaml").read_text(encoding="utf-8"))
+    entries = {item["id"]: item["entry"] for item in configuration["repos"][0]["hooks"]}
+    return shlex.split(entries[name])
+
+
 def hook(name: str, path: Path) -> int:
     """Return the exit status of a configured hook for one file.
 
@@ -35,10 +53,9 @@ def hook(name: str, path: Path) -> int:
     int
         Zero when the hook accepts the file.
     """
-    configuration = yaml.safe_load((ROOT / ".pre-commit-config.yaml").read_text(encoding="utf-8"))
-    entries = {item["id"]: item["entry"] for item in configuration["repos"][0]["hooks"]}
-    command = [*shlex.split(entries[name]), str(path)]
-    return subprocess.run(command, cwd=ROOT, capture_output=True, timeout=60).returncode
+    return subprocess.run(
+        [*command(name), str(path)], cwd=ROOT, capture_output=True, timeout=60
+    ).returncode
 
 
 @pytest.mark.parametrize(
@@ -79,3 +96,22 @@ def test_configured_hook_refuses_the_fault_only(
     assert hook(name, path) == 0
     path.write_text(faulty.format(us="col" + "or", typo="Rec" + "ieve"), encoding="utf-8")
     assert hook(name, path) != 0
+
+
+def test_prose_hook_refuses_a_rule_that_does_not_exist(tmp_path: Path) -> None:
+    """Fail when the settings name a missing rule instead of passing without it.
+
+    Parameters
+    ----------
+    tmp_path : pathlib.Path
+        Fresh directory outside the repository.
+    """
+    path, settings = tmp_path / "note.md", tmp_path / "settings.ini"
+    path.write_text("A measured result.\n", encoding="utf-8")
+    text = (ROOT / ".vale.ini").read_text(encoding="utf-8")
+    text = text.replace("StylesPath = .vale", f"StylesPath = {ROOT}/.vale")
+    entry = [str(settings) if part == ".vale.ini" else part for part in command("prose")]
+    for rules, accepted in ((text, True), (f"{text}House.Absent = YES\n", False)):
+        settings.write_text(rules, encoding="utf-8")
+        run = subprocess.run([*entry, str(path)], cwd=ROOT, capture_output=True, timeout=60)
+        assert (run.returncode == 0) is accepted
