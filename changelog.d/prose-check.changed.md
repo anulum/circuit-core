@@ -8,4 +8,4 @@ Contact: www.anulum.li | protoscience@anulum.li
 CIRCUIT-CORE — changelog fragment
 -->
 
-The check of the prose uses Vale 3.33.1 and fails when one of its rules cannot run.
+The check of the prose uses Vale 3.33.2 and fails when one of its rules cannot run.

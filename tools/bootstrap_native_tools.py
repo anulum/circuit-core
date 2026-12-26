@@ -22,7 +22,7 @@ from functools import partial
 from pathlib import Path
 from typing import BinaryIO, TextIO, cast
 
-PROVENANCE_SHA256 = "44f454e676c7c551292cc11bbad09e70fb4ec9899cac23e0602bd8e349bd7b04"
+PROVENANCE_SHA256 = "7f8b8ab87442a9f927d27a3a60f8963f4126e989bd3b0d63f10f5a6646a379b3"
 RECEIPT_SIZE = 5459
 TOOL_FILES: tuple[tuple[str, str, int, str, str, int, str], ...] = (
     (
@@ -45,12 +45,12 @@ TOOL_FILES: tuple[tuple[str, str, int, str, str, int, str], ...] = (
     ),
     (
         "vale",
-        "vale_3.33.1_Linux_64-bit.tar.gz",
-        13979977,
-        "72ea3b5b3fd73a06c036e30327feba0d0f90b76bb0921164be389f3feeea6bf1",
+        "vale_3.33.2_Linux_64-bit.tar.gz",
+        13997699,
+        "ef04b950da574cc8eda6bc51293e49efae84026a6a8df7928a7f8ca0333af706",
         "LICENSE",
-        32968864,
-        "5d0bdcb875d7e50d332ac533ee0140c1a7a498a6673646196951f9c343f7746b",
+        33022112,
+        "665a304ef98919f7c56efa8039607e57244e8ec2ee2fba4874a51ea5ce8aa89f",
     ),
 )
 #: Tools released as a bare executable, with the licence fetched from the release commit: the tool, the executable's
