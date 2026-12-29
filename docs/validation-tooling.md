@@ -195,8 +195,9 @@ error (an unknown or vendor schema id included) and 3 when a pinned schema is mi
 help option, and it reads at most one byte beyond the 4 MiB bound. A parse failure or a bound overrun (4 MiB, nesting
 depth 64, the IEEE 754 safe integer range, binary64 numbers, lone surrogates, duplicate member names) is one issue at
 the root; a schema failure names its keyword and its keyword path through the pinned schemas. jsonschema's path drops
-the `$ref` token, so a path that meets a reference continues at the referenced location. No interpreter or library
-text reaches the caller, and no input makes validation raise.
+the `$ref` token, so a path that meets a reference continues at the referenced location. A pattern ends where the text
+ends, also in the copied manifest schema, which writes that end as `$`: a digest or a length with a line feed
+behind it is refused. No interpreter or library text reaches the caller, and no input makes validation raise.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact issues
 it yields: 16 admitted forms and 31 refusals for the envelope, 4 and 16 for the entity reference, 3 and 12 for the operation
