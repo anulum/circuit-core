@@ -22,7 +22,7 @@ REPOSITORY_NAME = "CIRCUIT-CORE"
 LIFECYCLE = "public_repository"
 #: The canonical public remote: the lower-case repository name under the owner account.
 PUBLIC_REMOTE = "https://github.com/anulum/circuit-core"
-LOCK_SHA256 = "dff585c784dd0f914c1dff5ede42baf4ab64c07adb574a36db5d4e209230c1d8"
+LOCK_SHA256 = "9f5de10aa9d1cd5b4ee8c162af04da07054c284cbb8660e34d2ccb0041365537"
 MAX_INPUT_BYTES = 1_048_576
 #: The record schemas this repository owns and byte-hosts with passing golden witnesses: structural
 #: qualification of the wire bytes, not runtime evidence (v11 rule 3).
