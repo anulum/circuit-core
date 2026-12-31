@@ -370,6 +370,11 @@ The test run checks every call, result and assignment in the tools against its a
 another type fails the test. Property tests with Hypothesis give the readers of workflows and pages, and the rules for
 jobs, generated input: what a writer emits comes back unchanged, and no input ends in an exception.
 
+The workflow for other platforms runs the tests that hold everywhere on Python 3.14.11 and 3.15.3 and, on an ARM
+processor, on Python 3.13.18. The other tests start the tools, which admit Python 3.13.18 alone, read the built site or
+need a program for x86-64. In a fresh checkout `make platform-environment PLATFORM_PYTHON=VERSION` and
+`make test-platform` do the same. The development environment stays at Python 3.13.18 on x86-64.
+
 make second-types checks the types of the tools and the tests with Pyright 1.1.414, beside mypy. The npm archive is
 verified by digest, the settings stand in `pyproject.toml`, and no comment can silence a finding. It needs Node.js on the
 path, so it is not part of the preflight; the hosted correctness run has it as a step of its own.
