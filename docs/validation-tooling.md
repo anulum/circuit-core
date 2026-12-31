@@ -376,8 +376,9 @@ need a program for x86-64. In a fresh checkout `make platform-environment PLATFO
 `make test-platform` do the same. The development environment stays at Python 3.13.18 on x86-64.
 
 make second-types checks the types of the tools and the tests with Pyright 1.1.414, beside mypy. The npm archive is
-verified by digest, the settings stand in `pyproject.toml`, and no comment can silence a finding. It needs Node.js on the
-path, so it is not part of the preflight; the hosted correctness run has it as a step of its own.
+verified by digest, the settings stand in `pyproject.toml` and ignore `type: ignore`. A local code rule refuses every
+comment that Pyright itself would obey. It needs Node.js on the path, so it is not part of the preflight; the hosted
+correctness run has it as a step of its own.
 
 make semgrep runs the local rules of `.semgrep.yml`: no shell subprocess, no eval or exec, no unsafe YAML load, no
 pickle, no racy temporary name, no os.system and, outside the tests, no JSON writer that would accept NaN or
