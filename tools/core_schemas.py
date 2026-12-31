@@ -46,6 +46,8 @@ from referencing.jsonschema import DRAFT202012, Schema
 ROOT: Final = Path(__file__).resolve().parents[1]
 URI_PREFIX: Final = "urn:gotm:schema:"
 EMT_SCHEMA_ID: Final = "evidence_manifest_toolkit.manifest.v1"
+type JsonValue = None | bool | int | float | str | Sequence[JsonValue] | Mapping[str, JsonValue]
+"""What the strict reader of JSON returns."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -381,7 +383,7 @@ def _structure_issue(document: object, max_depth: int) -> SchemaIssue | None:
     return None
 
 
-def _parse(data: bytes, max_depth: int) -> object | SchemaIssue:
+def _parse(data: bytes, max_depth: int) -> JsonValue | SchemaIssue:
     """Parse strict JSON and check its structural bounds.
 
     Parameters
@@ -393,7 +395,7 @@ def _parse(data: bytes, max_depth: int) -> object | SchemaIssue:
 
     Returns
     -------
-    object | SchemaIssue
+    JsonValue | SchemaIssue
         The parsed document, or the single root issue that refuses it.
     """
     try:
@@ -401,7 +403,7 @@ def _parse(data: bytes, max_depth: int) -> object | SchemaIssue:
     except UnicodeDecodeError:
         return SchemaIssue("", "json", "the bytes are not UTF-8")
     try:
-        document: object = json.loads(
+        document: JsonValue = json.loads(
             text,
             object_pairs_hook=_unique_object,
             parse_constant=_refuse_constant,
