@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # CIRCUIT-CORE — development dependency alignment
@@ -22,7 +22,7 @@ from typing import TextIO, TypedDict, cast
 
 from bootstrap_native_tools import bootstrap_native_tools
 
-PROVENANCE_SHA256 = "bbdc6480965e465c7535176db23c7601b56c97c8a0ec164842c1e9c8630a5c52"
+PROVENANCE_SHA256 = "f2c36f01513ab102ac4a514656061b85428c40d606321b68a5362ee10201d75a"
 MAX_INPUT_BYTES = 2_097_152
 
 

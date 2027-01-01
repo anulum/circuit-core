@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Commercial license available
-# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
-# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# © Concepts 1996–2027 Miroslav Šotek. All rights reserved.
+# © Code 2020–2027 Miroslav Šotek. All rights reserved.
 # ORCID: 0009-0009-3560-0851
 # Contact: www.anulum.li | protoscience@anulum.li
 # CIRCUIT-CORE — local repository metadata validation
@@ -22,7 +22,7 @@ REPOSITORY_NAME = "CIRCUIT-CORE"
 LIFECYCLE = "public_repository"
 #: The canonical public remote: the lower-case repository name under the owner account.
 PUBLIC_REMOTE = "https://github.com/anulum/circuit-core"
-LOCK_SHA256 = "99fff6e9ba0b7540df75c4b4d6c86a78f49c4ef3d1fa42ea008f4137a9f811d7"
+LOCK_SHA256 = "f7049e0abc995c14117bf9b87724fb2b49c87eb8ac11009672d59985ba4c2014"
 MAX_INPUT_BYTES = 1_048_576
 #: The record schemas this repository owns and byte-hosts with passing golden witnesses: structural
 #: qualification of the wire bytes, not runtime evidence (v11 rule 3).
